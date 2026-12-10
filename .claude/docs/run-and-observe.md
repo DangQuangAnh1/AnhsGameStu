@@ -89,6 +89,18 @@ page saved. A one-shot's small check plays a few scripted keys this way
 (`/prototype`), a short run of minutes; how the game plays is the person's
 check, not headless's.
 
+**A VR game (the `iwsdk` starter)** is shot twice: once flat (`--query
+scene=play`) and once inside an emulated Meta Quest 3 (`--query
+xr=emulate&scene=play`), where the starter installs the `iwer` emulator and
+enters VR by itself, so the picture is the headset's view with the
+controllers drawn. `Can't change size while VR device is presenting` in the
+console is the browser resizing during the session, not a defect. Two
+things the emulator cannot show: how it looks and runs on the headset
+(frame rate, text size at arm's length, comfort), and the HTML word layer,
+which a headset never draws. A story whose acceptance criteria name either
+is `NOT VERIFIED` until someone wears the headset and says what they saw;
+record their words in the evidence doc beside the two pictures.
+
 ### Godot 4 — zero scaffold
 
 ```

@@ -38,6 +38,23 @@ scaffold's, and every other file is the scaffold's, the tests included.
 | `starters/three/` | `three` 0.186.1 (`@types/three` 0.186.0) | `renderer.setAnimationLoop()` and a `Timer` fed from `hook.ts`'s clock; with `?manual=1` the loop does not start |
 | `starters/phaser/` | `phaser` 4.2.1 | Phaser's own loop; with `?manual=1` `game.loop.sleep()`, and each step is `game.step(time, delta)` with time moved on by one step |
 | `starters/pixi/` | `pixi.js` 8.22.0 | PixiJS's ticker (`autoStart: false`); with `?manual=1` it stays stopped, and each step is `ticker.update(time)` with time moved on by one step |
+| `starters/iwsdk/` | `@iwsdk/core` 1.1.0 (its own three.js, `super-three` 0.185.0), `iwer` 2.8.0 | IWSDK's loop is switched off and replaced by the template's fixed step, which calls `world.update()` once a frame; with `?manual=1` no loop runs, and each step is `world.update(STEP)` then the game's step |
+
+**The `iwsdk` starter is for a VR headset (Meta Quest).** The square game
+stands on a 3.2 m floor in front of the player. Keys work in the browser; a
+controller drives the same keys (thumbstick: arrows, trigger or A: Enter, B: P),
+and V or the Enter VR button starts the session. `?xr=emulate` installs a Meta
+Quest 3 emulator (`iwer`) first, so a desktop browser and Playwright can enter
+VR with no headset. Four things differ from the other starters:
+
+- Import three.js from `@iwsdk/core`, never from `three`: IWSDK carries its own
+  build, and a second copy breaks `instanceof` across the two.
+- The HTML word layer shows in the browser only. Text inside the headset needs
+  IWSDK's spatial UI (`PanelUI`).
+- `dist-single/index.html` is about 20 MB, as IWSDK brings its UI and physics
+  code. The folder build (`npm run build`) is the one to put on a headset.
+- A headset opens WebXR only over HTTPS or `localhost`: serve `dist/` from an
+  HTTPS host, or use `adb reverse tcp:5173 tcp:5173` with `npm run dev`.
 
 Each starter folder holds `package.json` (the scaffold's, plus the library),
 `package-lock.json` (the scaffold's tree plus the library's) and `src/main.ts`.

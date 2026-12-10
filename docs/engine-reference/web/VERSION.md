@@ -33,6 +33,8 @@ its own lockfile.
 | `@types/three` | 0.186.0 | 2026-09-11 | — | — |
 | `phaser` | 4.2.1 | 2026-07-09 | 4.0.0, 2026-04-10 | — |
 | `pixi.js` | 8.22.0 | 2026-10-01 | 8.0.0, 2024-03-05 | — |
+| `@iwsdk/core` | 1.1.0 | 2026-11-13 | 1.0.0, 2026-09-24 | `>=20.19 <21 \|\| >=22.12 <23 \|\| >=24` |
+| `iwer` | 2.8.0 | 2026-11-04 | 2.0.0, 2025-01-28 | — |
 
 - **Node for the whole set:** `^22.12 || ^24 || >=26` — Vitest 5's range, which
   sits inside Vite 8's and Playwright's.
@@ -44,6 +46,12 @@ its own lockfile.
   bundles three.js 0.186.1 into one plain script (`.claude/scripts/vendor-three.sh`,
   `.claude/skills/prototype/references/one-shot-files.md`), so a one-shot that
   grows into a web project keeps its three.js version. Change both together.
+- **IWSDK brings its own three.js.** `@iwsdk/core` 1.1.0 depends on
+  `three` as `npm:super-three@0.185.0`, so the `iwsdk` starter pins no
+  `three` of its own and is a release behind the `three` starter. Not
+  pinned: `@iwsdk/vite-plugin-dev` (1.1.0 and 1.2.0 both ask for Vite `^7`,
+  this set is Vite 8), and `@iwsdk/core` 1.2.0 (2026-12-02, under two weeks
+  at the 2026-12-04 pin). Read 2026-12-04 **[S]** (npm registry).
 
 Sources: the npm registry (`registry.npmjs.org/<package>`: `time`, `engines`,
 `peerDependencies`, `types`), read 2026-10-29. **[S]** — sourced: read in the
