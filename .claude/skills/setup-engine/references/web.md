@@ -123,12 +123,16 @@ The tools need `^22.12 || ^24 || >=26`.
 > 2. **three.js:** for a game in 3D.
 > 3. **Phaser:** a 2D game framework, with sprites, physics and scenes built in.
 > 4. **PixiJS:** fast 2D drawing, for many moving pictures and effects.
+> 5. **Immersive Web SDK:** a VR game for a headset (Meta Quest), in WebXR.
 
-When the person's own words already name one of the three, take it and say so
-in one line instead of asking. The answer is the starter: `none`, `three`,
-`phaser` or `pixi`. Each is the same small game (a title screen and a square
-that moves) drawn with that library, with the game-state hook wired in, at the
-version `VERSION.md`'s table pins.
+When the person's own words already name one of the four libraries, or a VR
+headset, WebXR or Quest, take it and say so in one line instead of asking. The
+answer is the starter: `none`, `three`, `phaser`, `pixi` or `iwsdk`. Each is the
+same small game (a title screen and a square that moves) drawn with that
+library, with the game-state hook wired in, at the version `VERSION.md`'s table
+pins. With `iwsdk`, also say in that line that the headset build needs HTTPS or
+`adb reverse` (`.claude/engines/web/README.md`), and that W4 adds
+`docs/engine-reference/web/iwsdk.md` to the reading.
 
 `engine.version` is the Vite version the scaffold pins: read the `"vite"` line
 of `.claude/engines/web/scaffold/package.json`. The other pins are in the same
@@ -194,7 +198,7 @@ commands:
 - No `engine.code_root`: `src` comes from the engine table
   (`.claude/engines/engines.tsv`), and so do the four commands.
 - `rendering` follows the starter: `Canvas 2D` (none), `three.js (WebGL)`,
-  `Phaser 4` or `PixiJS 8`. `physics` stays `none`. A game that adds a library
+  `Phaser 4`, `PixiJS 8` or `WebXR (IWSDK 1)`. `physics` stays `none`. A game that adds a library
   later changes them with `/project-settings`; its `package.json` is the record of
   what it uses.
 - `run` is the Vite dev server, for the person to play while they work. It never
@@ -209,6 +213,12 @@ Compare its pinned table with the scaffold's `package.json`, and with the
 starter's when there is one; when they differ, stop and name each package that
 differs. Do not edit `VERSION.md`: its
 "Installed at pin time" is per project, read from the lockfile.
+
+With the `iwsdk` starter, name `docs/engine-reference/web/iwsdk.md` in the
+report as the page to read before any IWSDK call: IWSDK 1.0 shipped after every
+model's training, so no IWSDK API is known from memory. Its pins are
+`@iwsdk/core` and `iwer` in the same table; `three` is IWSDK's own and is not
+compared.
 
 ## W5. The scaffold (Section 7.5)
 

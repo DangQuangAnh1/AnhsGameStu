@@ -18,7 +18,8 @@
 #   --gitignore   when the project already has a .gitignore, add the scaffold's
 #                 lines it lacks at its end, under one header line; without it
 #                 they are only listed (gitignore ... missing)
-#   --starter NAME  none (the default: plain Canvas 2D), three, phaser or pixi.
+#   --starter NAME  none (the default: plain Canvas 2D), three, phaser, pixi or iwsdk
+#                   (WebXR for a VR headset: the Immersive Web SDK).
 #                 A starter is .claude/engines/web/starters/NAME/: its package.json,
 #                 package-lock.json and src/main.ts are copied instead of the
 #                 scaffold's; every other file is the scaffold's
@@ -73,9 +74,9 @@ done
 [ -d "$SRC" ] || { echo "web-scaffold: the scaffold is missing: $SRC" >&2; exit 1; }
 case "$STARTER" in
   none) ST="" ;;
-  three|phaser|pixi) ST="$HERE/../engines/web/starters/$STARTER"
+  three|phaser|pixi|iwsdk) ST="$HERE/../engines/web/starters/$STARTER"
     [ -d "$ST" ] || { echo "web-scaffold: the $STARTER starter is missing: $ST" >&2; exit 1; } ;;
-  *) usage "--starter is none, three, phaser or pixi" ;;
+  *) usage "--starter is none, three, phaser, pixi or iwsdk" ;;
 esac
 
 # The scaffold's files, project-relative, in name order. A file a test runner
