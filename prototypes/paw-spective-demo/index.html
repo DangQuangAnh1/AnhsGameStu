@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paw-spective Demo</title>
+<meta name="claude:search" content="A small first-person 3D game played as a dog in a low-poly house with a kitchen, a living room and a fenced yard. The player walks, jumps, opens the door to the yard and meets the owner, who asks a question with four choices and four funny endings. It runs in the browser with keyboard and mouse, and in a VR headset through WebXR.">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; margin: 0 auto; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="loading" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#ccc;font:20px sans-serif">Đang tải… (lần đầu chạy dev có thể mất vài giây)</div>
+<script>
+  // A start-up error replaces "Đang tải…", so a failed start never looks like a slow one.
+  const fail = (m) => { const l = document.getElementById('loading'); if (l) l.textContent = 'Lỗi: ' + m + ' (F12 → Console để xem chi tiết)'; };
+  addEventListener('error', e => fail(e.message));
+  addEventListener('unhandledrejection', e => fail(String(e.reason && e.reason.message || e.reason)));
+</script>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
