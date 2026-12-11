@@ -7,6 +7,7 @@ import {
   LoopRepeat, Mesh, MeshBasicMaterial, Object3D, PlaneGeometry, type Material,
 } from 'three';
 import type { SceneSpec } from '../../game/world/scene-layout';
+import { createBlobMesh, type BlobSpec } from './blob-shadow';
 import { countObjectBudget } from '../world/scene-budget';
 import { releaseObject } from '../world/scene-budget';
 import { instantiate, type ModelCache } from './models';
@@ -22,6 +23,21 @@ export interface BuildTuning {
   defaultPose: string;
   /** Opacity of every model material whose name contains "glass" (data/config.json glass_opacity). */
   glassOpacity: number;
+  /** Fake blob shadows (data/config.json blob_shadow_*). */
+  blob: {
+    opacity: number;
+    color: string;
+    /** Radius of the NPC's blob, metres. */
+    npcRadiusM: number;
+    /** A floor-standing prop gets a blob when its footprint (longer side) is at least this, metres. */
+    minFootprintM: number;
+    /** Blob radius = half the footprint times this. */
+    propRadiusScale: number;
+  };
+  /** Real shadow map (desktop only, data/config.json shadow_map_desktop); false on Quest. */
+  shadowMap: { enabled: boolean; size: number };
+  /** How many fetch ball markers to build (data/config.json fetch_visible_balls). */
+  ballMarkers: number;
 }
 
 /** The scene's NPC: position, facing and pose. */
@@ -43,8 +59,10 @@ export interface BuiltScene {
   readonly spec: SceneSpec;
   readonly root: Group;
   readonly npc: Npc;
-  /** Moves the fetch ball marker; hidden until first called. */
+  /** Shows one fetch ball marker at (x, z), or none for null. */
   setBall(x: number | null, z?: number): void;
+  /** Shows a marker for each ball (up to the built markers); an empty list hides them all. */
+  setBalls(points: readonly { x: number; z: number }[]): void;
   /** True when any model was replaced by a placeholder. */
   readonly degraded: boolean;
   readonly counters: { triangles: number; drawCalls: number };
@@ -110,10 +128,40 @@ export function buildScene(spec: SceneSpec, cache: ModelCache, tuning: BuildTuni
   let degraded = false;
   const mixers: AnimationMixer[] = [];
 
-  const hemi = new HemisphereLight(new Color(spec.look.light), new Color('#6B5B4B'), 1.6 * spec.look.lightIntensity);
-  const sun = new DirectionalLight(new Color(spec.look.light), 1.4 * spec.look.lightIntensity);
-  sun.position.set((spec.walkable.minX + spec.walkable.maxX) / 2 + 2, 6, (spec.walkable.minZ + spec.walkable.maxZ) / 2 + 3);
-  root.add(hemi, sun);
+  const centreX = (spec.walkable.minX + spec.walkable.maxX) / 2;
+  const centreZ = (spec.walkable.minZ + spec.walkable.maxZ) / 2;
+  const rig = spec.look.lighting;
+  let shadowLight: DirectionalLight | null = null;
+  if (rig) {
+    root.add(new HemisphereLight(new Color(rig.hemiSky), new Color(rig.hemiGround), rig.hemiIntensity));
+    for (const l of rig.lights) {
+      const light = new DirectionalLight(new Color(l.color), l.intensity);
+      light.position.set(centreX + l.offset[0], l.offset[1], centreZ + l.offset[2]);
+      light.target.position.set(centreX, 0, centreZ);
+      root.add(light, light.target);
+      shadowLight ??= light;
+    }
+  } else {
+    // Legacy rig for a scene file without a `lighting` block.
+    const hemi = new HemisphereLight(new Color(spec.look.light), new Color('#6B5B4B'), 1.6 * spec.look.lightIntensity);
+    const sun = new DirectionalLight(new Color(spec.look.light), 1.4 * spec.look.lightIntensity);
+    sun.position.set(centreX + 2, 6, centreZ + 3);
+    root.add(hemi, sun);
+    shadowLight = sun;
+  }
+  if (tuning.shadowMap.enabled && shadowLight) {
+    // Desktop option, off by default (Quest budget). Covers the walkable area.
+    const half = Math.max(spec.walkable.maxX - spec.walkable.minX, spec.walkable.maxZ - spec.walkable.minZ) / 2 + 2;
+    shadowLight.castShadow = true;
+    shadowLight.shadow.mapSize.set(tuning.shadowMap.size, tuning.shadowMap.size);
+    const cam = shadowLight.shadow.camera;
+    cam.left = -half; cam.right = half; cam.top = half; cam.bottom = -half; cam.near = 0.5; cam.far = 40;
+    cam.updateProjectionMatrix();
+    shadowLight.shadow.bias = -0.0005;
+  }
+  const blobsOn = !tuning.shadowMap.enabled;
+  const blobTuning = { opacity: tuning.blob.opacity, color: tuning.blob.color };
+  const propBlobs: BlobSpec[] = [];
 
   const place = (id: string, fallback: () => Object3D, tint: boolean): { object: Object3D; animations: import('three').AnimationClip[] } => {
     const inst = instantiate(cache, id);
@@ -149,7 +197,17 @@ export function buildScene(spec: SceneSpec, cache: ModelCache, tuning: BuildTuni
     object.rotation.y = p.yawDeg * DEG;
     object.scale.multiplyScalar(p.scale);
     root.add(object);
+    // A big prop standing on the floor gets a blob (footprint from its bounding box).
+    const pb = new Box3().setFromObject(object);
+    const sx = pb.max.x - pb.min.x, sz = pb.max.z - pb.min.z;
+    if (Number.isFinite(sx) && pb.min.y < 0.25 && Math.max(sx, sz) >= tuning.blob.minFootprintM) {
+      propBlobs.push({
+        x: (pb.min.x + pb.max.x) / 2, z: (pb.min.z + pb.max.z) / 2,
+        rx: (sx / 2) * tuning.blob.propRadiusScale, rz: (sz / 2) * tuning.blob.propRadiusScale,
+      });
+    }
   }
+  if (blobsOn && propBlobs.length > 0) root.add(createBlobMesh(propBlobs, blobTuning));
 
   // NPC.
   const npcModel = place(spec.npc.asset, () => box(0.5, 1.7, 0.4, tuning.placeholderColor), true);
@@ -157,6 +215,10 @@ export function buildScene(spec: SceneSpec, cache: ModelCache, tuning: BuildTuni
   npcObj.position.set(spec.owner.x, spec.npc.y, spec.owner.z);
   npcObj.rotation.y = spec.owner.yawDeg * DEG;
   root.add(npcObj);
+  const npcBlob = blobsOn
+    ? createBlobMesh([{ x: 0, z: 0, rx: tuning.blob.npcRadiusM, rz: tuning.blob.npcRadiusM }], blobTuning)
+    : null;
+  if (npcBlob) { npcBlob.position.set(spec.owner.x, npcBlob.position.y, spec.owner.z); root.add(npcBlob); }
   const npcBox = new Box3().setFromObject(npcObj);
   const topY = Number.isFinite(npcBox.max.y) ? npcBox.max.y : spec.npc.y + 1.7;
   const mixer = npcModel.animations.length > 0 ? new AnimationMixer(npcObj) : null;
@@ -183,33 +245,44 @@ export function buildScene(spec: SceneSpec, cache: ModelCache, tuning: BuildTuni
     setPose(pose) { play(tuning.poseClips[pose] ?? tuning.poseClips[tuning.defaultPose] ?? 'idle'); },
   };
 
-  // Ball marker (yard).
-  let ball: Group | null = null;
+  // Ball markers (yard): one per ball lying in the yard (data/config.json fetch_visible_balls).
+  const balls: Group[] = [];
   if (spec.fetchArea) {
-    ball = new Group();
-    const model = place('prop-bong', () => box(0.14, 0.14, 0.14, '#E4572E'), false).object;
-    model.scale.setScalar(tuning.ballScale);
-    const beacon = new Mesh(new CylinderGeometry(0.03, 0.03, 1.4, 6), new MeshBasicMaterial({ color: new Color('#FFD166'), transparent: true, opacity: 0.55 }));
-    beacon.position.y = 0.7;
-    ball.add(model, beacon);
-    ball.visible = false;
-    root.add(ball);
+    for (let i = 0; i < Math.max(1, tuning.ballMarkers); i++) {
+      const marker = new Group();
+      const model = place('prop-bong', () => box(0.14, 0.14, 0.14, '#E4572E'), false).object;
+      model.scale.setScalar(tuning.ballScale);
+      const beacon = new Mesh(new CylinderGeometry(0.03, 0.03, 1.4, 6), new MeshBasicMaterial({ color: new Color('#FFD166'), transparent: true, opacity: 0.55 }));
+      beacon.position.y = 0.7;
+      marker.add(model, beacon);
+      marker.visible = false;
+      root.add(marker);
+      balls.push(marker);
+    }
+  }
+
+  if (tuning.shadowMap.enabled) {
+    root.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   }
 
   const counters = countObjectBudget(root);
   let t = 0;
   return {
     spec, root, npc, degraded, counters,
-    setBall(x, z) {
-      if (!ball) return;
-      ball.visible = x !== null;
-      if (x !== null) ball.position.set(x, 0, z ?? 0);
+    setBall(x, z) { this.setBalls(x === null ? [] : [{ x, z: z ?? 0 }]); },
+    setBalls(points) {
+      balls.forEach((m, i) => {
+        const p = points[i];
+        m.visible = p !== undefined;
+        if (p) m.position.set(p.x, 0, p.z);
+      });
     },
     update(dtS) {
       t += dtS;
       for (const m of mixers) m.update(dtS);
       npcObj.position.set(npc.x, spec.npc.y, npc.z);
-      if (ball?.visible) ball.rotation.y = t * 2;
+      for (const m of balls) if (m.visible) m.rotation.y = t * 2;
+      npcBlob?.position.set(npc.x, npcBlob.position.y, npc.z);
     },
     dispose() {
       releaseObject(root);

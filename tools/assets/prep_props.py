@@ -52,7 +52,18 @@ def glass_object(name, boxes, color=(0.75, 0.9, 0.95), alpha=0.35):
     return obj
 
 
-def import_parts(src, glass=None):
+def keep_only(meshes, prefix):
+    """Delete the mesh objects whose name does not start with `prefix`; returns the survivors."""
+    out = []
+    for o in meshes:
+        if o.name.startswith(prefix):
+            out.append(o)
+        else:
+            bpy.data.objects.remove(o, do_unlink=True)
+    return out
+
+
+def import_parts(src, glass=None, keep=None):
     reset()
     bpy.ops.import_scene.gltf(filepath=os.path.join(DEMO, src + ".glb"))
     if glass:
@@ -62,6 +73,8 @@ def import_parts(src, glass=None):
         bpy.context.view_layer.update()
         import_parts.glass_boxes = split_glass(glass)
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+    if keep:
+        meshes = keep_only(meshes, keep)
     for o in meshes:
         mw = o.matrix_world.copy()
         o.parent = None
@@ -129,7 +142,45 @@ def palette_like(obj):
     return True
 
 
-def to_vertex_color(obj):
+def _saturate(c, k):
+    """Push a colour away from its grey by k (1 = unchanged); used for the toys (moodboard: saturated)."""
+    m = (c[0] + c[1] + c[2]) / 3
+    return tuple(min(1.0, max(0.0, m + (c[i] - m) * k)) for i in range(3))
+
+
+def _vcol_material():
+    mat = bpy.data.materials.new("vcol")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    node = nt.nodes.new("ShaderNodeVertexColor")
+    node.layer_name = "Col"
+    nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 1.0
+    bsdf.inputs["Metallic"].default_value = 0.0
+    return mat
+
+
+def box_part(name, boxes):
+    """Procedural part: boxes = [(cx, cy, cz, sx, sy, sz, (r, g, b))] in glTF axes, one vcol material.
+    Used for the display-case frame and riser (the demo counter's frame is fused to its fixed proportions)."""
+    bm = bmesh.new()
+    layer = bm.loops.layers.color.new("Col")
+    for cx, cy, cz, sx, sy, sz, col in boxes:
+        r = bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation(G(cx, cy, cz)) @ Matrix.Diagonal((sx, sz, sy, 1)))
+        for f in {f for v in r["verts"] for f in v.link_faces}:
+            for l in f.loops:
+                l[layer] = (col[0], col[1], col[2], 1.0)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(_vcol_material())
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+def to_vertex_color(obj, sat=1.0):
     """Bake each polygon's material (colour or palette-texel) into one corner colour layer."""
     me = obj.data
     infos = []
@@ -151,19 +202,12 @@ def to_vertex_color(obj):
             y = min(h - 1, max(0, int((v % 1.0) * h)))
             i = (y * w + x) * 4
             c = (px[i], px[i + 1], px[i + 2], 1.0)
+        if sat != 1.0:
+            c = (*_saturate(c, sat), 1.0)
         for li in p.loop_indices:
             layer.data[li].color = (c[0], c[1], c[2], 1.0)
     me.materials.clear()
-    mat = bpy.data.materials.new("vcol")
-    mat.use_nodes = True
-    nt = mat.node_tree
-    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
-    node = nt.nodes.new("ShaderNodeVertexColor")
-    node.layer_name = "Col"
-    nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 1.0
-    bsdf.inputs["Metallic"].default_value = 0.0
-    me.materials.append(mat)
+    me.materials.append(_vcol_material())
 
 
 def bbox(obj):
@@ -176,6 +220,8 @@ def place(obj, part):
     """Yaw (about up), scale to metres, origin to floor-centre, then part pos (glTF axes) + extra yaw."""
     me = obj.data
     me.transform(Matrix.Rotation(math.radians(part.get("fix", 0)), 4, "Z"))
+    if part.get("tilt"):  # lie a standing model on its back (bags on a shelf): turn about X
+        me.transform(Matrix.Rotation(math.radians(part["tilt"]), 4, "X"))
     lo, hi = bbox(obj)
     sz = hi - lo
     if "size" in part:  # (w, h, d) glTF axes -> Blender (x, y=d, z=h)
@@ -206,8 +252,16 @@ def build_spec(spec):
     objs = []
     textured = False
     glass_obj = None
+    extra_glass = []
     for part in spec["parts"]:
-        obj = import_parts(part["src"], part.get("glass")) if not objs else None
+        if "boxes" in part:  # procedural vcol boxes (frame, riser)
+            objs.append(box_part(spec["name"] + "-box", part["boxes"]))
+            continue
+        if "glass_boxes" in part:  # transparent panes, glTF-axis boxes ((cx,cy,cz),(sx,sy,sz))
+            extra_glass += [(Vector(G(*c)) - Vector((s[0], s[2], s[1])) / 2, Vector(G(*c)) + Vector((s[0], s[2], s[1])) / 2)
+                            for c, s in part["glass_boxes"]]
+            continue
+        obj = import_parts(part["src"], part.get("glass"), part.get("keep")) if not objs else None
         glass_boxes = import_parts.__dict__.pop("glass_boxes", None) if part.get("glass") else None
         if obj is None:
             # import into the existing scene: reuse import but keep earlier parts
@@ -230,7 +284,7 @@ def build_spec(spec):
             obj = bpy.context.view_layer.objects.active
         decimate(obj, part.get("max_tris"))
         if palette_like(obj):
-            to_vertex_color(obj)
+            to_vertex_color(obj, part.get("sat", 1.0))
         else:
             textured = True
         lo0, hi0 = bbox(obj)
@@ -242,6 +296,8 @@ def build_spec(spec):
             f = lambda v: Vector([lo1[i] + (v[i] - lo0[i]) * (hi1[i] - lo1[i]) / (hi0[i] - lo0[i]) for i in range(3)])  # noqa: E731
             glass_obj = glass_object(spec["name"], [(f(a), f(b)) for a, b in glass_boxes])
         objs.append(obj)
+    if extra_glass:
+        glass_obj = glass_object(spec["name"], extra_glass)
     if glass_obj:
         objs.append(glass_obj)  # joined last: material slot 2 = '<name>-glass'
     bpy.ops.object.select_all(action="DESELECT")
@@ -279,6 +335,69 @@ def build_spec(spec):
     print("PREP", spec["name"], "tris", n, "textured" if textured else "vcol")
     info = export_glb(os.path.join(MODELS, spec["name"] + ".glb"), animated=False)
     return info
+
+
+
+# ---- story-007 (moodboard "Cua hang"): glass counter full of saturated toys, shelves packed with food bags.
+# Camera is a dog's eye (0.45 m), so the case is 0.65 m tall: 0.30 m wood base + 0.35 m glass box above it.
+_WOOD = (0.36, 0.22, 0.12)
+_FRAME = (0.62, 0.62, 0.66)
+_BAGS = ["vang", "xanh", "do", "tim", "cam", "la"]
+
+
+def _counter_a():
+    W, D, BASE, TOP = 2.0, 0.8, 0.30, 0.65
+    parts = [
+        dict(src="quay-kinh", keep="chan-quay", size=(W, BASE, D), max_tris=60),
+        dict(boxes=[  # frame: 4 corner posts, top + bottom rails, rear riser for the back row of toys
+            (x, (BASE + TOP) / 2, z, 0.035, TOP - BASE, 0.035, _FRAME) for x in (-0.98, 0.98) for z in (-0.38, 0.38)] + [
+            (0, BASE + 0.01, 0.39, W - 0.02, 0.025, 0.03, _FRAME), (0, TOP - 0.012, 0.39, W - 0.02, 0.03, 0.03, _FRAME),
+            (0, TOP - 0.012, -0.39, W - 0.02, 0.03, 0.03, _FRAME), (0, BASE + 0.07, -0.20, 1.9, 0.14, 0.34, _WOOD)]),
+        dict(glass_boxes=[((0, (BASE + TOP) / 2, 0.395), (W - 0.04, TOP - BASE, 0.006)),
+                          ((0, (BASE + TOP) / 2, -0.395), (W - 0.04, TOP - BASE, 0.006)),
+                          ((-0.985, (BASE + TOP) / 2, 0), (0.006, TOP - BASE, D - 0.04)),
+                          ((0.985, (BASE + TOP) / 2, 0), (0.006, TOP - BASE, D - 0.04)),
+                          ((0, TOP - 0.003, 0), (W - 0.04, 0.006, D - 0.04))]),
+    ]
+    kinds = [("bong-cham-do", 2.5, 48), ("xuong-xanh", 1.8, 56), ("bong-soc", 2.5, 48), ("ga-cao-su", 0.75, 120),
+             ("bong-cham-xanh", 2.5, 48), ("xuong-do", 1.8, 56), ("bong-gai-xanh", 2.3, 90), ("xuong-trang", 1.8, 56)]
+    # rows: front (z +0.22) on the base, middle (z 0.0) on the base, back (z -0.22) on the riser
+    rows = [(0.22, BASE, 10, 0), (0.0, BASE, 10, 3), (-0.22, BASE + 0.14, 9, 5)]
+    n = 0
+    for z, y, cnt, off in rows:
+        for i in range(cnt):
+            src, sc, tr = kinds[(i * 3 + off) % len(kinds)]
+            x = -0.86 + i * (1.72 / (cnt - 1)) + (0.03 if (i % 2) else -0.03)
+            parts.append(dict(src=src, scale=sc * (1.0 + 0.1 * ((i + n) % 3 - 1)), pos=(x, y, z + (0.03 if i % 2 else -0.03)),
+                              yaw=(i * 47 + off * 31) % 360, max_tris=tr, sat=1.5))
+        n += 1
+    return parts
+
+
+def _bag_shelf():
+    """4 tiers x 5 slots of food bags (6 colours); slot 2 of tiers 1 and 3 holds two lying bags."""
+    parts = [dict(src="ke-hang-go", size=(1.5, 2.0, 0.45), fix=180, max_tris=320)]
+    tops = [0.085, 0.575, 1.065, 1.555]
+    xs = [-0.55, -0.275, 0.0, 0.275, 0.55]
+    k = 0
+    for t, y0 in enumerate(tops):
+        for i, x in enumerate(xs):
+            if t % 2 == 1 and i == 2:
+                for j in range(2):
+                    parts.append(dict(src="bao-thuc-an-" + _BAGS[k % 6], scale=0.85, tilt=90, pos=(x, y0 + j * 0.115, 0.0),
+                                      yaw=(5 if j else -4), max_tris=56, sat=1.3))
+                    k += 1
+            else:
+                parts.append(dict(src="bao-thuc-an-" + _BAGS[k % 6], scale=0.85, pos=(x, y0, 0.0), max_tris=56, sat=1.3))
+                k += 1
+    return parts
+
+
+def _floor_bags():
+    """Big 20 kg-style bags on the floor (moodboard): 3 standing + 1 lying, 0.8 m tall."""
+    return [dict(src="bao-thuc-an-" + c, scale=1.8, pos=pos, yaw=yaw, max_tris=56, sat=1.3) for c, pos, yaw in
+            [("do", (-0.3, 0, 0.0), 8), ("vang", (0.3, 0, 0.05), -10), ("la", (0.0, 0, -0.3), 4)]] + [
+        dict(src="bao-thuc-an-xanh", scale=1.8, tilt=90, pos=(0.0, 0.0, 0.28), yaw=80, max_tris=56, sat=1.3)]
 
 
 # name, parts. Sizes are real-world metres; check them in the catalog render (render_catalog.py).
@@ -322,19 +441,7 @@ SPECS = [
     dict(name="prop-quay-kinh", parts=[dict(src="quay-kinh", size=(2.0, 0.65, 0.8), max_tris=700)]),
     # glass display case (moodboard): panes = separate material '<name>-glass' (slot 2, transparent in game);
     # the toys sit INSIDE on the wooden base (top at y 0.39), nothing on the glass lid; rubber chickens ~0.15 m
-    dict(name="prop-quay-do-choi-a", parts=[
-        dict(src="quay-kinh", size=(2.0, 0.65, 0.8), max_tris=640, glass="kinh"),
-        dict(src="bong-cham-do", scale=1.7, pos=(-0.78, 0.39, 0.14), max_tris=90),
-        dict(src="bong-cham-xanh", scale=1.7, pos=(-0.42, 0.39, -0.14), max_tris=90),
-        dict(src="bong-soc", scale=1.7, pos=(0.28, 0.39, 0.16), max_tris=90),
-        dict(src="bong-gai-xanh", scale=1.7, pos=(0.62, 0.39, -0.12), max_tris=150),
-        dict(src="bong-cham-do", scale=1.5, pos=(0.02, 0.39, -0.16), max_tris=90),
-        dict(src="bong-soc", scale=1.5, pos=(-0.9, 0.39, -0.16), max_tris=90),
-        dict(src="xuong-do", scale=1.3, pos=(-0.55, 0.39, 0.02), yaw=70, max_tris=160),
-        dict(src="xuong-trang", scale=1.3, pos=(0.5, 0.39, 0.18), yaw=20, max_tris=160),
-        dict(src="xuong-xanh", scale=1.3, pos=(-0.12, 0.39, 0.18), yaw=110, max_tris=160),
-        dict(src="ga-cao-su", scale=0.62, pos=(-0.22, 0.39, -0.04), yaw=30, max_tris=220),
-        dict(src="ga-cao-su", scale=0.62, pos=(0.86, 0.39, 0.12), yaw=-25, max_tris=220)]),
+    dict(name="prop-quay-do-choi-a", parts=_counter_a()),
     dict(name="prop-quay-do-choi-b", parts=[
         dict(src="quay-kinh", size=(2.0, 0.65, 0.8), max_tris=700),
         dict(src="bong-cham-xanh", scale=2.2, pos=(-0.8, 0.67, -0.1), max_tris=100),
@@ -344,15 +451,8 @@ SPECS = [
         dict(src="xuong-do", scale=1.6, pos=(0.1, 0.67, -0.25), yaw=100, max_tris=250),
         dict(src="ga-cao-su", scale=1.8, pos=(0.8, 0.67, 0.1), yaw=-20, max_tris=300),
         dict(src="ga-cao-su", scale=1.8, pos=(0.0, 0.67, 0.25), yaw=60, max_tris=300)]),
-    dict(name="prop-ke-tui", parts=[
-        dict(src="ke-hang-go", size=(1.5, 2.0, 0.45), fix=180, max_tris=500)] + [
-        dict(src=s, size=(0.3, 0.34, 0.13) if False else None, scale=1.0, pos=(x, y, 0.0), max_tris=140)
-        for (s, x, y) in [("bao-thuc-an-vang", -0.45, 0.30), ("bao-thuc-an-xanh", -0.15, 0.30),
-                           ("bao-thuc-an-do", 0.15, 0.30), ("bao-thuc-an-tim", 0.45, 0.30),
-                           ("bao-thuc-an-do", -0.45, 0.78), ("bao-thuc-an-cam", -0.15, 0.78),
-                           ("bao-thuc-an-vang", 0.15, 0.78), ("bao-thuc-an-xanh", 0.45, 0.78),
-                           ("bao-thuc-an-tim", -0.45, 1.26), ("bao-thuc-an-xanh", -0.15, 1.26),
-                           ("bao-thuc-an-do", 0.15, 1.26), ("bao-thuc-an-la", 0.45, 1.26)]]),
+    dict(name="prop-ke-tui", parts=_bag_shelf()),
+    dict(name="prop-bao-lon", parts=_floor_bags()),
     dict(name="prop-long-chim", parts=[dict(src="long-chim", height=0.5, max_tris=700)]),
     dict(name="prop-gia-day", parts=[dict(src="gia-day-dat", height=0.9, max_tris=700)]),
     # ---- people (static; the scene builder plays no clip when a model has none)

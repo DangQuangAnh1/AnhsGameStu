@@ -15,6 +15,11 @@ export interface FetchTuning {
   pickRadius: number;
   /** A new ball appears at least this far from the dog. */
   minDogDistance: number;
+  /**
+   * Fixed spots of the first balls (data/scenes/yard.json `fetchBalls`), all lying at once so a few
+   * are in the dog's first view. Empty or missing: one random ball, as before.
+   */
+  firstBalls?: readonly { x: number; z: number }[];
 }
 
 /** fetchPoints = largest i with balls >= thresholds[i] (GDD rule 10); 0 if none. */
@@ -28,8 +33,10 @@ export function fetchPoints(balls: number, thresholds: readonly number[]): numbe
 export interface FetchRound {
   /** Advances the clock and checks the pickup. Ignored once done. */
   update(dtS: number, dog: { x: number; z: number }): void;
-  /** Where the ball lies now. */
+  /** The ball nearest to the dog (the one the arrow and the bot aim at). */
   readonly ball: { x: number; z: number };
+  /** Every ball lying in the yard now (one unless `firstBalls` was given). */
+  readonly balls: readonly { x: number; z: number }[];
   readonly count: number;
   readonly timeLeft: number;
   readonly done: boolean;
@@ -50,19 +57,27 @@ export function createFetchRound(tuning: FetchTuning, area: WalkBounds, rng: Rng
     }
     return p;
   };
-  let ball = place(dog);
+  const balls = tuning.firstBalls && tuning.firstBalls.length > 0 ? tuning.firstBalls.map((b) => ({ x: b.x, z: b.z })) : [place(dog)];
+  let last = { x: dog.x, z: dog.z };
+  const nearest = (): { x: number; z: number } =>
+    balls.reduce((a, b) => (Math.hypot(b.x - last.x, b.z - last.z) < Math.hypot(a.x - last.x, a.z - last.z) ? b : a));
   return {
     update(dtS, d) {
       if (done) return;
+      last = { x: d.x, z: d.z };
       timeLeft = Math.max(0, timeLeft - dtS);
-      if (Math.hypot(d.x - ball.x, d.z - ball.z) <= tuning.pickRadius) {
-        count++;
-        timeLeft += tuning.bonusSecondsPerBall;
-        ball = place(d);
+      for (let i = 0; i < balls.length; i++) {
+        const b = balls[i]!;
+        if (Math.hypot(d.x - b.x, d.z - b.z) <= tuning.pickRadius) {
+          count++;
+          timeLeft += tuning.bonusSecondsPerBall;
+          balls[i] = place(d);
+        }
       }
       if (timeLeft <= 0) done = true;
     },
-    get ball() { return ball; },
+    get ball() { return nearest(); },
+    get balls() { return balls; },
     get count() { return count; },
     get timeLeft() { return timeLeft; },
     get done() { return done; },

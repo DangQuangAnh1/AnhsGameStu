@@ -4,6 +4,15 @@
   "light": "#FFD9A0",
   "light_intensity": 1,
   "background": "#1E3358",
+  "lighting": {
+    "_note": "Phòng khách đêm: đèn vàng ấm trong nhà (từ trên, phía trước) + ánh xanh đêm ngược sáng từ cửa ở cuối phòng (-Z); sương mù xanh đêm.",
+    "hemi": { "sky": "#FFD9A0", "ground": "#6B4E3A", "intensity": 0.95 },
+    "lights": [
+      { "color": "#FFC878", "intensity": 1.7, "offset": [0.5, 5, 2.5] },
+      { "color": "#6C9BFF", "intensity": 1.8, "offset": [1, 2.2, -8] }
+    ],
+    "fog": { "color": "#24385E", "near": 7, "far": 26 }
+  },
   "npc": {
     "id": "thief",
     "asset": "npc-ten-trom"

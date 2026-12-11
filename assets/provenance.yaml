@@ -305,7 +305,7 @@
   note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
 - path: assets/models/prop-ke-tui.glb
   origin: ai
-  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/prep_props.py: story-007 4 tầng x 5 bao 6 màu, bao nằm/đứng xen kẽ)"
   derived_from: [assets/models/demo/ke-hang-go.glb, assets/models/demo/bao-thuc-an-vang.glb, assets/models/demo/bao-thuc-an-xanh.glb, assets/models/demo/bao-thuc-an-do.glb, assets/models/demo/bao-thuc-an-tim.glb, assets/models/demo/bao-thuc-an-cam.glb, assets/models/demo/bao-thuc-an-la.glb]
   date: 2026-12-11
   ships: true
@@ -340,7 +340,7 @@
   note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
 - path: assets/models/prop-quay-do-choi-a.glb
   origin: ai
-  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/prep_props.py: flatten, scale, origin at floor; v7 2026-12-11: kính = material thứ 2 prop-quay-do-choi-a-glass, đồ chơi trong tủ, gà cao su 0,15 m)"
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/prep_props.py: story-007 đế gỗ 0,30 m từ quay-kinh + khung/kính procedural cao 0,65 m, 29 đồ chơi bão hoà; kính = material prop-quay-do-choi-a-glass)"
   model: claude-opus-5-5
   derived_from: [assets/models/demo/quay-kinh.glb, assets/models/demo/bong-cham-do.glb, assets/models/demo/bong-cham-xanh.glb, assets/models/demo/bong-soc.glb, assets/models/demo/bong-gai-xanh.glb, assets/models/demo/xuong-do.glb, assets/models/demo/xuong-trang.glb, assets/models/demo/xuong-xanh.glb, assets/models/demo/ga-cao-su.glb]
   date: 2026-12-11
@@ -406,6 +406,13 @@
   origin: ai
   tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
   derived_from: [assets/models/demo/tu-tho.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-bao-lon.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/prep_props.py: story-007 cụm 4 bao thức ăn lớn 0,8 m đặt sàn)"
+  derived_from: [assets/models/demo/bao-thuc-an-do.glb, assets/models/demo/bao-thuc-an-vang.glb, assets/models/demo/bao-thuc-an-la.glb, assets/models/demo/bao-thuc-an-xanh.glb]
   date: 2026-12-11
   ships: true
   note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"

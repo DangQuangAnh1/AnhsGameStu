@@ -11,6 +11,9 @@
 //   ?skipFetch=1                          the ball-fetch round lasts debug_skip_fetch_seconds (config) instead
 //                                         of the scene's fetchSeconds, so autoplay reaches the ending fast
 //   ?render=cheap                         half resolution, no antialiasing (page-shot default)
+//   ?shadows=1|0                          real shadow map on/off (default: config shadow_map_desktop, 0 = blob shadows)
+//   ?aa=1|0                               antialiasing on/off (default: config render_antialias_desktop)
+//   ?perf=1                               window.game.perf = average CPU ms of draw() and last frame's draw calls
 
 import * as THREE from 'three';
 import theme from '../../../data/ui-theme.json';
@@ -120,11 +123,23 @@ export async function createGame(canvas: HTMLCanvasElement, options: GameOptions
     poseClips: data.owner.pose_clips ?? {},
     defaultPose: data.owner.default_pose,
     glassOpacity: num(data, 'glass_opacity'),
+    blob: {
+      opacity: num(data, 'blob_shadow_opacity'), color: data.config.blob_shadow_color as string,
+      npcRadiusM: num(data, 'blob_shadow_npc_radius_m'), minFootprintM: num(data, 'blob_shadow_min_footprint_m'),
+      propRadiusScale: num(data, 'blob_shadow_prop_scale'),
+    },
+    shadowMap: { enabled: !options.cheap && (params.get('shadows') ?? String(num(data, 'shadow_map_desktop'))) === '1', size: num(data, 'shadow_map_size') },
+    ballMarkers: num(data, 'fetch_visible_balls'),
   };
 
   // ---- three.js ---------------------------------------------------------------------------
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !options.cheap });
-  renderer.setPixelRatio(options.cheap ? 0.5 : Math.min(devicePixelRatio || 1, 2));
+  const antialias = !options.cheap && (params.get('aa') ?? String(num(data, 'render_antialias_desktop'))) === '1';
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias });
+  renderer.setPixelRatio(options.cheap ? 0.5 : Math.min(devicePixelRatio || 1, num(data, 'render_pixel_ratio_max')));
+  if (buildTuning.shadowMap.enabled) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap; // r182+: PCFSoftShadowMap is removed, PCFShadowMap is soft (docs/engine-reference/web/threejs.md)
+  }
   const camera = new THREE.PerspectiveCamera(num(data, 'camera_fov_deg'), 1, 0.05, 100);
   camera.rotation.order = 'YXZ';
   const world = new THREE.Scene();
@@ -332,6 +347,7 @@ export async function createGame(canvas: HTMLCanvasElement, options: GameOptions
           thresholds: data.config.fetch_thresholds as number[],
           pickRadius: num(data, 'fetch_pick_radius_m'),
           minDogDistance: num(data, 'fetch_ball_min_dog_distance_m'),
+          firstBalls: built.spec.fetchBalls,
         }, built.spec.fetchArea ?? built.spec.walkable, rng, dog);
       }
     });
@@ -355,7 +371,11 @@ export async function createGame(canvas: HTMLCanvasElement, options: GameOptions
     spec.warnings.forEach((w) => console.info(w));
     built = buildScene(spec, cache, buildTuning);
     world.add(built.root);
+    // The yard's balls lie in view from the start (fixed spots, the round uses the same ones).
+    if (spec.fetchBalls.length > 0) built.setBalls(spec.fetchBalls);
     world.background = new THREE.Color(spec.look.background);
+    const fog = spec.look.lighting?.fog;
+    world.fog = fog ? new THREE.Fog(new THREE.Color(fog.color), fog.near, fog.far) : null;
     const report = evaluateSceneBudget(built.counters, {
       maxTriangles: num(data, 'scene_tri_budget'), maxDrawCalls: num(data, 'scene_draw_budget'),
     }, id);
@@ -383,6 +403,7 @@ export async function createGame(canvas: HTMLCanvasElement, options: GameOptions
     // The card always draws on top of the room (UI, not world geometry) and rides on the camera.
     const mat = ui.mesh.material as THREE.MeshBasicMaterial;
     mat.depthTest = false;
+    mat.fog = false; // the card is UI: scene fog must not wash it out
     ui.mesh.renderOrder = 999;
     ui.mesh.position.set(0, num(data, 'ui_card_offset_y_m'), -num(data, 'ui_card_distance_m'));
     camera.add(ui.mesh);
@@ -460,9 +481,9 @@ export async function createGame(canvas: HTMLCanvasElement, options: GameOptions
 
     if (round) {
       round.update(dt, dog);
-      built.setBall(round.ball.x, round.ball.z);
+      built.setBalls(round.balls);
       screens.hud.setFetch(strings.hud_fetch.replace('{n}', String(round.count)).replace('{s}', String(Math.ceil(round.timeLeft))));
-      if (round.done) { const r = round; round = null; built.setBall(null); screens.hud.setFetch(null); s.completeFetch(r.points); }
+      if (round.done) { const r = round; round = null; built.setBalls([]); screens.hud.setFetch(null); s.completeFetch(r.points); }
     }
     if (s.now >= cardHideAt) hideCard();
     built.update(dt);
@@ -476,6 +497,8 @@ export async function createGame(canvas: HTMLCanvasElement, options: GameOptions
     }
   }
 
+  const perfOn = params.get('perf') === '1';
+  const perf = { frames: 0, drawMs: 0, intervalMs: 0, lastAt: 0 };
   function draw(): void {
     if (phase === 'title' || phase === 'boss') {
       if (phase === 'boss') placeOverCards();
@@ -489,7 +512,18 @@ export async function createGame(canvas: HTMLCanvasElement, options: GameOptions
     camera.position.set(dog.x, eye, dog.z);
     camera.rotation.set(pitch, yaw, 0);
     if (card) card.ui.update(0);
+    if (!perfOn) { renderer.render(world, camera); return; }
+    const t0 = performance.now();
     renderer.render(world, camera);
+    const t1 = performance.now();
+    perf.frames++; perf.drawMs += t1 - t0;
+    if (perf.lastAt > 0) perf.intervalMs += t0 - perf.lastAt;
+    perf.lastAt = t0;
+    (window as unknown as { __perf?: unknown }).__perf = {
+      frames: perf.frames, avgDrawMs: perf.drawMs / perf.frames, avgIntervalMs: perf.intervalMs / Math.max(1, perf.frames - 1),
+      drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
+      antialias, pixelRatio: renderer.getPixelRatio(), shadowMap: buildTuning.shadowMap.enabled,
+    };
   }
 
   // ---- first screen / debug targets ---------------------------------------------------------

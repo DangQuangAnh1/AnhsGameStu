@@ -36,6 +36,33 @@ export interface NpcSpec {
   behindCounter?: boolean;
 }
 
+/** One directional light of a scene (data/scenes/<id>.json `lighting.lights[]`). */
+export interface DirectionalLightSpec {
+  color: string;
+  intensity: number;
+  /** Where the light sits relative to the walkable centre, metres; it shines at that centre. */
+  offset: [number, number, number];
+}
+
+/** Linear fog of a scene (data/scenes/<id>.json `lighting.fog`). */
+export interface FogSpec {
+  color: string;
+  near: number;
+  far: number;
+}
+
+/**
+ * Per-scene light rig: a hemisphere light, a few directional lights and optional fog
+ * (art direction: design/art/reference/figma-moodboard.md; notes in data/config-notes.md).
+ */
+export interface SceneLighting {
+  hemiSky: string;
+  hemiGround: string;
+  hemiIntensity: number;
+  lights: DirectionalLightSpec[];
+  fog: FogSpec | null;
+}
+
 /** Look of a scene on top of its shell. */
 export interface SceneLook {
   /** Colour multiplied onto the shell and prop materials. */
@@ -45,6 +72,8 @@ export interface SceneLook {
   lightIntensity: number;
   /** Sky or void colour behind the walls. */
   background: string;
+  /** Light rig from the scene file's `lighting` block; null = the plain legacy rig from `light`. */
+  lighting: SceneLighting | null;
 }
 
 /**
@@ -72,13 +101,15 @@ export interface SceneSpec {
   look: SceneLook;
   /** Area where fetch balls may appear (yard only). */
   fetchArea: WalkBounds | null;
+  /** Fixed spots of the first balls, in the dog's first view (yard only; empty = one random ball). */
+  fetchBalls: { x: number; z: number }[];
   /** Light ceiling panel, or null for none (outdoor scenes). */
   ceiling: CeilingSpec | null;
   /** Ids of data warnings (fell back to a default). */
   warnings: string[];
 }
 
-const DEFAULT_LOOK: SceneLook = { tint: '#FFFFFF', light: '#FFFFFF', lightIntensity: 1, background: '#8FB8DE' };
+const DEFAULT_LOOK: SceneLook = { tint: '#FFFFFF', light: '#FFFFFF', lightIntensity: 1, background: '#8FB8DE', lighting: null };
 const DEFAULT_WALK: WalkBounds = { minX: -2, maxX: 2, minZ: -5, maxZ: 0 };
 const DEFAULT_NPC: NpcSpec = { id: 'owner', asset: 'npc-chu-nha', y: 0 };
 
@@ -96,6 +127,37 @@ function ceiling(raw: unknown): CeilingSpec | null {
   const b = bounds(raw);
   if (!b || !isObj(raw) || !isNum(raw.y) || !isHex(raw.color)) return null;
   return { ...b, y: raw.y, color: raw.color };
+}
+
+function vec3(v: unknown): [number, number, number] | null {
+  return Array.isArray(v) && v.length === 3 && v.every(isNum) ? [v[0], v[1], v[2]] : null;
+}
+
+/** Reads a `lighting` block; a malformed light or fog is skipped with a warning, never thrown. */
+function lighting(raw: unknown, warnings: string[], id: string): SceneLighting | null {
+  if (!isObj(raw)) return null;
+  const hemi = isObj(raw.hemi) ? raw.hemi : {};
+  const lights: DirectionalLightSpec[] = [];
+  (Array.isArray(raw.lights) ? raw.lights : []).forEach((l, i) => {
+    const offset = isObj(l) ? vec3(l.offset) : null;
+    if (!isObj(l) || !isHex(l.color) || !isNum(l.intensity) || !offset) {
+      warnings.push(`${id}: lighting.lights[${i}] needs color, intensity, offset [x,y,z]; skipped`);
+      return;
+    }
+    lights.push({ color: l.color, intensity: l.intensity, offset });
+  });
+  let fog: FogSpec | null = null;
+  if (raw.fog !== undefined) {
+    const f = raw.fog;
+    if (isObj(f) && isHex(f.color) && isNum(f.near) && isNum(f.far) && f.far > f.near) fog = { color: f.color, near: f.near, far: f.far };
+    else warnings.push(`${id}: lighting.fog needs color, near, far (> near); no fog`);
+  }
+  return {
+    hemiSky: isHex(hemi.sky) ? hemi.sky : '#FFFFFF',
+    hemiGround: isHex(hemi.ground) ? hemi.ground : '#6B5B4B',
+    hemiIntensity: isNum(hemi.intensity) ? hemi.intensity : 1,
+    lights, fog,
+  };
 }
 
 function spawn(raw: unknown): Spawn | null {
@@ -172,7 +234,10 @@ export function parseSceneSpec(id: string, layouts: Readonly<Record<string, Scen
     light: isHex(own.light) ? own.light : DEFAULT_LOOK.light,
     lightIntensity: isNum(own.light_intensity) ? own.light_intensity : DEFAULT_LOOK.lightIntensity,
     background: isHex(own.background) ? own.background : DEFAULT_LOOK.background,
+    lighting: lighting(own.lighting, warnings, id),
   };
+  const fetchBalls = (Array.isArray(own.fetchBalls) ? own.fetchBalls : []).flatMap((b) =>
+    isObj(b) && isNum(b.x) && isNum(b.z) ? [{ x: b.x, z: b.z }] : []);
 
   return {
     id,
@@ -185,6 +250,7 @@ export function parseSceneSpec(id: string, layouts: Readonly<Record<string, Scen
     npc,
     look,
     fetchArea: bounds(own.fetchArea),
+    fetchBalls,
     ceiling: ceiling(own.ceiling),
     warnings,
   };

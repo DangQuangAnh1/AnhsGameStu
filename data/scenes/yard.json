@@ -2,6 +2,18 @@
   "id": "yard",
   "_format": "metres, world == env-san.glb coords: yard x 4..20, z -12..4, house wall at z=-12.1; fetch area inside; colliders as kitchen.json",
   "shell": "env-san",
+  "lighting": {
+    "_note": "Sân chiều: nắng chiều vàng cam thấp từ sau-trái chó (-X, +Z) rọi mặt tiền nhà; trời xanh nhạt + cỏ làm ánh bán cầu; sương mù xanh nhạt để có chiều sâu.",
+    "hemi": { "sky": "#C4DCFF", "ground": "#6F8B4C", "intensity": 1.25 },
+    "lights": [ { "color": "#FFD08A", "intensity": 2.7, "offset": [-9, 6, 8] } ],
+    "fog": { "color": "#D6E4F2", "near": 14, "far": 55 }
+  },
+  "fetchBalls": [
+    { "x": 7.4, "z": -3.2 },
+    { "x": 10.6, "z": -4.4 },
+    { "x": 8.8, "z": -6.8 },
+    { "x": 12.2, "z": -7.6 }
+  ],
   "objects": [],
   "walkable": {
     "minX": 4.4,
@@ -120,8 +132,8 @@
       "yawDeg": 0
     },
     "owner": {
-      "x": 9,
-      "z": -3.5,
+      "x": 8,
+      "z": -10.4,
       "yawDeg": 180
     }
   },

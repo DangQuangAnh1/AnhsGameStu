@@ -365,6 +365,12 @@
   "light": "#FFF4E0",
   "light_intensity": 1.2,
   "background": "#BFE3F5",
+  "lighting": {
+    "_note": "Bếp sáng: nắng vàng ấm xiên từ cửa sổ bên trái (-X) + ánh bán cầu; sương mù kem rất nhẹ. offset = vị trí đèn so với tâm vùng đi được (m).",
+    "hemi": { "sky": "#FFF3DA", "ground": "#A88460", "intensity": 1.25 },
+    "lights": [ { "color": "#FFC46A", "intensity": 2.6, "offset": [-7, 3.6, 0.5] } ],
+    "fog": { "color": "#F4E6C8", "near": 8, "far": 30 }
+  },
   "ceiling": {
     "minX": -4.2,
     "maxX": 4.2,
