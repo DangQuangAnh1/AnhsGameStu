@@ -57,7 +57,7 @@ Each tuning value is `{ value, min, max, step }`.
 - `fetch_thresholds`: plain array (not a tuning object); balls needed for 0..3 points (Ball Fetch GDD rule 10: fetchPoints = largest i with balls >= thresholds[i]).
 - `fetch_pick_radius_m`: Ball Fetch `pickup`, metres; the dog picks a ball up by walking within it (simplified round: no throw, no deliver step).
 - `fetch_ball_scale`: visual scale of the ball model so it reads from 0.45 m eye height.
-- `glass_opacity`: opacity (0..1) of every model material whose name contains "glass" (pet-shop display case panes, `prop-quay-do-choi-a`); the scene builder makes them transparent without depth write so the toys inside stay visible. Lower = clearer glass.
+- `glass_opacity`: opacity (0..1) of every model material whose name contains "glass" (pet-shop display case panes, `prop-quay-do-choi-a`); the scene builder makes them transparent without depth write so the toys inside stay visible. Lower = clearer glass. Story 007 pass 2: 0.35 -> 0.15 so the toys under the case read like the moodboard.
 - `fetch_ball_min_dog_distance_m`: a new ball appears at least this far from the dog, inside the yard `fetchArea`.
 - `npc_lead_speed_mps`: speed at which the NPC walks toward the dog after `auto_lead_after_s` (Day Flow rule 6).
 - `boss_preview_spin_rad_s`: turntable speed of the dog preview on the Boss select screen, radians per second.

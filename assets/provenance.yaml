@@ -84,7 +84,7 @@
   ships: true
 - path: assets/models/prop-chau-cay.glb
   origin: ai
-  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  tool: "Blender 4.2.23 bpy script tools/assets/fix_props2.py (story 007 pass 2: procedural, stems join pot)"
   model: claude-sonnet-5-5
   date: 2026-12-11
   ships: true
@@ -193,8 +193,7 @@
   note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
 - path: assets/models/prop-binh-gas.glb
   origin: ai
-  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
-  derived_from: [assets/models/demo/binh-gas-3d.glb]
+  tool: "Blender 4.2.23 bpy script tools/assets/fix_props2.py (story 007 pass 2: procedural bright blue LPG cylinder, replaces the scan)"
   date: 2026-12-11
   ships: true
   note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
@@ -312,8 +311,7 @@
   note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
 - path: assets/models/prop-lich.glb
   origin: ai
-  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
-  derived_from: [assets/models/demo/lich-treo-tuong.glb]
+  tool: "Blender 4.2.23 bpy script tools/assets/fix_props2.py (story 007 pass 2: procedural calendar with 7x5 day cells)"
   date: 2026-12-11
   ships: true
   note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
@@ -416,3 +414,11 @@
   date: 2026-12-11
   ships: true
   note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/npc-chu-nha.glb
+  source: derived
+  tool: "Blender 4.2.23 bpy: tools/assets/fix_npc_backs.py (story-007) tô lại texel mặt sau/bên bằng màu mặt trước phản chiếu, gáy tóc đen; cùng sửa npc-chu-tiem.glb, npc-ten-trom.glb; tools/assets/fix_bosses.py đổi màu/dáng char-boss-chanh-vang.glb, chân char-boss-banh-bao.glb"
+  derived_from: [assets/models/demo/nv-chu-nha.glb]
+  date: 2026-12-11
+  ships: true
+  note: "bản ghi bổ sung cho lần sửa hình; không đổi nguồn"
+# story 007 pass 2 (in-place edits, same files, same origin): prop-ghe-nhua-do, prop-ghe-nhua-xanh, prop-binh-hoa, prop-bep-ga-doi re-tinted by tools/assets/fix_props2.py; char-boss-chanh-vang repainted by tools/assets/fix_chanh_vang2.py (lemon #F5C518, cream chest/belly, black nose); npc-chu-tiem rebuilt from backup by tools/assets/fix_npc_backs.py (head=0.68). Orientation fixes are data only (data/scenes/livingroom.json yawDeg).
