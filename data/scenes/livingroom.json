@@ -1,0 +1,272 @@
+{
+  "id": "livingroom",
+  "tint": "#D8CFC8",
+  "light": "#FFD9A0",
+  "light_intensity": 1,
+  "background": "#1E3358",
+  "npc": {
+    "id": "thief",
+    "asset": "npc-ten-trom"
+  },
+  "objects": [],
+  "_format": "metres, world == env-phong-khach.glb coords: room x -4.5..4.5, z -8..0, main door in the back wall x 0..2 (thief); colliders as kitchen.json",
+  "shell": "env-phong-khach",
+  "walkable": {
+    "minX": -4.3,
+    "maxX": 4.3,
+    "minZ": -7.8,
+    "maxZ": -0.2
+  },
+  "colliders": [
+    {
+      "id": "sofa_a",
+      "x": -3.65,
+      "z": -4,
+      "w": 0.6,
+      "d": 1.7,
+      "bottomY": 0
+    },
+    {
+      "id": "sofa_b",
+      "x": -1,
+      "z": -4,
+      "w": 0.6,
+      "d": 1.7,
+      "bottomY": 0
+    },
+    {
+      "id": "coffee_table",
+      "x": -2.3,
+      "z": -4,
+      "w": 0.6,
+      "d": 1.1,
+      "bottomY": 0
+    },
+    {
+      "id": "tv_stand",
+      "x": -3.5,
+      "z": -7.55,
+      "w": 1.2,
+      "d": 0.5,
+      "bottomY": 0
+    },
+    {
+      "id": "altar_cabinet",
+      "x": 4.2,
+      "z": -6.4,
+      "w": 0.5,
+      "d": 0.9,
+      "bottomY": 0
+    },
+    {
+      "id": "table_set",
+      "x": 3.7,
+      "z": -2,
+      "w": 1.2,
+      "d": 1.4,
+      "bottomY": 0
+    },
+    {
+      "id": "floor_lamp",
+      "x": -4,
+      "z": -1.2,
+      "w": 0.3,
+      "d": 0.3,
+      "bottomY": 0
+    },
+    {
+      "id": "plant",
+      "x": 3.9,
+      "z": -7.4,
+      "w": 0.8,
+      "d": 0.8,
+      "bottomY": 0
+    }
+  ],
+  "spawns": {
+    "dog": {
+      "x": 1.6,
+      "z": -0.9,
+      "yawDeg": 0
+    },
+    "owner": {
+      "x": 1.6,
+      "z": -7.4,
+      "yawDeg": 180
+    }
+  },
+  "props": [
+    {
+      "asset": "prop-sofa-go",
+      "position": [
+        -3.65,
+        0,
+        -4
+      ],
+      "yawDeg": 90,
+      "scale": 0.8
+    },
+    {
+      "asset": "prop-sofa-go",
+      "position": [
+        -1,
+        0,
+        -4
+      ],
+      "yawDeg": 270,
+      "scale": 0.8
+    },
+    {
+      "asset": "prop-ban-tra-go",
+      "position": [
+        -2.3,
+        0,
+        -4
+      ],
+      "yawDeg": 90
+    },
+    {
+      "asset": "prop-tham",
+      "position": [
+        -2.3,
+        0,
+        -4
+      ],
+      "yawDeg": 90
+    },
+    {
+      "asset": "prop-tivi-ke",
+      "position": [
+        -3.5,
+        0,
+        -7.55
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-quat-tran",
+      "position": [
+        1,
+        3,
+        -4.6
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-tu-tho",
+      "position": [
+        4.2,
+        0,
+        -6.4
+      ],
+      "yawDeg": 270
+    },
+    {
+      "asset": "prop-binh-hoa",
+      "position": [
+        4.2,
+        1.5,
+        -6.4
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ghe-ban-go",
+      "position": [
+        3.7,
+        0,
+        -2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-lich",
+      "position": [
+        4.45,
+        1.4,
+        -2.2
+      ],
+      "yawDeg": 270
+    },
+    {
+      "asset": "prop-den-dung",
+      "position": [
+        -4,
+        0,
+        -1.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-cay-lon",
+      "position": [
+        3.9,
+        0,
+        -7.4
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-cua-xep",
+      "position": [
+        2,
+        0,
+        -8.8
+      ],
+      "yawDeg": 90
+    },
+    {
+      "asset": "prop-cua-chop",
+      "position": [
+        -0.25,
+        0,
+        -7.9
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-cua-chop",
+      "position": [
+        2.25,
+        0,
+        -7.9
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-dep-den",
+      "position": [
+        2.3,
+        0,
+        -0.6
+      ],
+      "yawDeg": 20
+    },
+    {
+      "asset": "prop-dep-den",
+      "position": [
+        2.6,
+        0,
+        -0.8
+      ],
+      "yawDeg": 160
+    },
+    {
+      "asset": "prop-lich",
+      "position": [
+        -1.4,
+        1.5,
+        -7.85
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "ceiling": {
+    "minX": -4.6,
+    "maxX": 4.6,
+    "minZ": -8.1,
+    "maxZ": 0.1,
+    "y": 2.97,
+    "color": "#CFC3AE"
+  }
+}

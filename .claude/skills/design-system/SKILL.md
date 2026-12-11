@@ -14,6 +14,8 @@ defaults in `.claude/docs/config-resolution.md`.
 
 # Design System
 
+> **Ngôn ngữ (CLAUDE.md, Language rule):** viết nội dung tài liệu bằng **tiếng Việt**; giữ nguyên tiêu đề mục của template, mã, tên tệp, hex, token verdict. Khi giao cho agent soạn văn bản, ghi rõ trong brief: viết tiếng Việt.
+
 **This skill spawns no agents** — not for a section and not for the
 CD-GDD-ALIGN sign-off, even when the person asks for a specialist's or "the
 creative director's" view: what each specialist checked is in a lens file in

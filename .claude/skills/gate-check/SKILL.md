@@ -14,6 +14,8 @@ defaults in `.claude/docs/config-resolution.md`.
 
 # Phase Gate Validation
 
+> **Ngôn ngữ (CLAUDE.md, Language rule):** viết nội dung tài liệu bằng **tiếng Việt**; giữ nguyên tiêu đề mục của template, mã, tên tệp, hex, token verdict. Khi giao cho agent soạn văn bản, ghi rõ trong brief: viết tiếng Việt.
+
 This skill validates whether the project is ready to advance to the next development
 phase. It checks for required artifacts, quality standards, and blockers.
 

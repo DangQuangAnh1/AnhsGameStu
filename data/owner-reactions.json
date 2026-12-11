@@ -1,0 +1,56 @@
+{
+  "default_pose": "amused",
+  "poses": ["melt", "shush", "photo", "worry", "amused", "warn", "shock", "charmed", "cheer"],
+  "fallback_line": "Ơ kìa, bé cưng làm gì đấy?",
+  "affinity_levels": [
+    { "min": 80, "label": "Chủ mê mệt, đúng là cục cưng" },
+    { "min": 55, "label": "Dễ thương nhưng hơi phiền" },
+    { "min": 30, "label": "Chủ đang lắc đầu cười" },
+    { "min": 0, "label": "Chủ hơi mệt với bạn" }
+  ],
+  "pose_clips": {
+    "melt": "bend_down_pet",
+    "shush": "hands_on_hips",
+    "photo": "smile",
+    "worry": "head_in_hands",
+    "amused": "smile",
+    "warn": "hands_on_hips",
+    "shock": "head_in_hands",
+    "charmed": "smile",
+    "cheer": "smile"
+  },
+  "scenes": {
+    "kitchen": {
+      "choices": [
+        { "react": "Ôi trời, vẫy đuôi long lanh thế này ai nỡ giận!", "pose": "melt" },
+        { "react": "Ngậm bát đi theo luôn à? Để chủ chụp một tấm!", "pose": "photo" },
+        { "react": "Suỵt! Hàng xóm ngủ trưa đó nha!", "pose": "shush" },
+        { "react": "Nằm vật ra thế kia, đói lắm hả? Đợi chủ xíu!", "pose": "worry" }
+      ]
+    },
+    "pettown": {
+      "choices": [
+        { "react": "Cái xương này cứng lắm đó, gặm từ từ thôi nhé!", "pose": "charmed" },
+        { "react": "Chít chít! Bóng này vui ghê ha!", "pose": "amused" },
+        { "react": "Gà cao su hả? Cũng được, nhìn buồn cười ghê.", "pose": "amused" },
+        { "react": "Ê ê! Trả dép đây! Con hư quá đi mất!", "pose": "warn" }
+      ]
+    },
+    "yard": {
+      "tiers": {
+        "0": { "react": "Bóng đâu rồi nhỉ? Lần sau cố lên nào!", "pose": "amused" },
+        "1": { "react": "Nhặt được một quả rồi, giỏi quá!", "pose": "charmed" },
+        "2": { "react": "Hai quả liền! Chủ vỗ tay đây!", "pose": "cheer" },
+        "3": { "react": "Ba quả luôn! Nhà vô địch nhặt bóng!", "pose": "cheer" }
+      }
+    },
+    "livingroom": {
+      "choices": [
+        { "react": "Đuổi nó đi! Con là người hùng của nhà mình!", "pose": "cheer" },
+        { "react": "Sủa inh ỏi vậy, chủ giật mình đó nha!", "pose": "shock" },
+        { "react": "Ngầu quá, ánh mắt đó làm chủ cũng rợn.", "pose": "charmed" },
+        { "react": "Ơ, dép của chủ đâu rồi? Giật cả mình!", "pose": "shock" }
+      ]
+    }
+  }
+}

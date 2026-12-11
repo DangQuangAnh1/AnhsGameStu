@@ -1,0 +1,291 @@
+{
+  "id": "pettown",
+  "tint": "#FFFFFF",
+  "light": "#FFF6E6",
+  "light_intensity": 1.3,
+  "background": "#CFE8F5",
+  "npc": {
+    "id": "shopkeeper",
+    "asset": "npc-chu-tiem",
+    "y": 0.72,
+    "behindCounter": true
+  },
+  "objects": [],
+  "_format": "metres, world == env-pettown.glb coords: pet shop interior x -5..5, z -14..-6 (right wall open to a street at x 5..15, z -13..-6.6, kept off-limits by collider neighbour_right) plus a street strip z -6..0 (x -10..10); colliders as kitchen.json",
+  "shell": "env-pettown",
+  "walkable": {
+    "minX": -9.5,
+    "maxX": 9.5,
+    "minZ": -13.6,
+    "maxZ": -0.5
+  },
+  "colliders": [
+    {
+      "id": "neighbour_left",
+      "x": -7.5,
+      "z": -10,
+      "w": 5,
+      "d": 8,
+      "bottomY": 0
+    },
+    {
+      "id": "neighbour_right",
+      "x": 7.5,
+      "z": -10,
+      "w": 5,
+      "d": 8,
+      "bottomY": 0
+    },
+    {
+      "id": "front_wall_l",
+      "x": -3.85,
+      "z": -6,
+      "w": 2.5,
+      "d": 0.3,
+      "bottomY": 0
+    },
+    {
+      "id": "front_wall_r",
+      "x": 3.85,
+      "z": -6,
+      "w": 2.5,
+      "d": 0.3,
+      "bottomY": 0
+    },
+    {
+      "id": "counter_a",
+      "x": -1,
+      "z": -8.6,
+      "w": 2,
+      "d": 0.8,
+      "bottomY": 0
+    },
+    {
+      "id": "counter_b",
+      "x": 1,
+      "z": -8.6,
+      "w": 2,
+      "d": 0.8,
+      "bottomY": 0
+    },
+    {
+      "id": "shelf_3",
+      "x": -4.75,
+      "z": -11,
+      "w": 0.5,
+      "d": 1.5,
+      "bottomY": 0
+    },
+    {
+      "id": "rack_l",
+      "x": -4.5,
+      "z": -7.4,
+      "w": 0.8,
+      "d": 0.4,
+      "bottomY": 0
+    },
+    {
+      "id": "rack_r",
+      "x": 4.5,
+      "z": -7.4,
+      "w": 0.8,
+      "d": 0.4,
+      "bottomY": 0
+    },
+    {
+      "id": "plant",
+      "x": 4.2,
+      "z": -13.2,
+      "w": 0.9,
+      "d": 0.8,
+      "bottomY": 0
+    },
+    {
+      "id": "moto_1",
+      "x": -6.4,
+      "z": -4.4,
+      "w": 0.4,
+      "d": 1.8,
+      "bottomY": 0
+    },
+    {
+      "id": "moto_2",
+      "x": -7.8,
+      "z": -3.9,
+      "w": 0.55,
+      "d": 1.8,
+      "bottomY": 0
+    },
+    {
+      "id": "pole",
+      "x": 7.3,
+      "z": -3.4,
+      "w": 0.4,
+      "d": 0.4,
+      "bottomY": 0
+    },
+    {
+      "id": "tree",
+      "x": -9,
+      "z": -3.5,
+      "w": 0.5,
+      "d": 0.5,
+      "bottomY": 0
+    },
+    {
+      "id": "bush",
+      "x": 9,
+      "z": -3.5,
+      "w": 1,
+      "d": 1,
+      "bottomY": 0
+    },
+    {
+      "id": "shelf_row",
+      "x": 0,
+      "z": -10.3,
+      "w": 4.5,
+      "d": 0.5,
+      "bottomY": 0
+    }
+  ],
+  "spawns": {
+    "dog": {
+      "x": 0,
+      "z": -6.5,
+      "yawDeg": 0
+    },
+    "owner": {
+      "x": 0,
+      "z": -9.35,
+      "yawDeg": 180
+    }
+  },
+  "props": [
+    {
+      "asset": "prop-quay-do-choi-a",
+      "position": [
+        -1,
+        0,
+        -8.6
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-quay-do-choi-a",
+      "position": [
+        1,
+        0,
+        -8.6
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ke-tui",
+      "position": [
+        -1.5,
+        0,
+        -10.3
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ke-tui",
+      "position": [
+        0,
+        0,
+        -10.3
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ke-tui",
+      "position": [
+        -4.75,
+        0,
+        -11
+      ],
+      "yawDeg": 90
+    },
+    {
+      "asset": "prop-ke-dep",
+      "position": [
+        -4.5,
+        0,
+        -7.4
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-long-chim",
+      "position": [
+        -4.5,
+        0.55,
+        -7.4
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ke-dep",
+      "position": [
+        4.5,
+        0,
+        -7.4
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-long-chim",
+      "position": [
+        4.5,
+        0.55,
+        -7.4
+      ],
+      "yawDeg": 30
+    },
+    {
+      "asset": "prop-gia-day",
+      "position": [
+        -4.96,
+        1.0,
+        -9.0
+      ],
+      "yawDeg": 90
+    },
+    {
+      "asset": "prop-cay-lon",
+      "position": [
+        4.2,
+        0,
+        -13.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-cay-canh",
+      "position": [
+        -1.8,
+        0.65,
+        -8.75
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ke-tui",
+      "position": [
+        1.5,
+        0,
+        -10.3
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "ceiling": {
+    "minX": -5.1,
+    "maxX": 5.1,
+    "minZ": -14.1,
+    "maxZ": -5.9,
+    "y": 3.37,
+    "color": "#F6EDD8"
+  }
+}

@@ -23,6 +23,8 @@ to wait. A skipped or dismissed question is not an answer: ask again in plain te
 
 # Create Stories
 
+> **Ngôn ngữ (CLAUDE.md, Language rule):** viết nội dung tài liệu bằng **tiếng Việt**; giữ nguyên tiêu đề mục của template, mã, tên tệp, hex, token verdict. Khi giao cho agent soạn văn bản, ghi rõ trong brief: viết tiếng Việt.
+
 A story is one implementable behaviour: small enough for the size
 `story_granularity` sets, self-contained, and traced to a requirement and the
 decision that governs it. Run this skill once per epic, in dependency order:

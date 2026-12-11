@@ -13,6 +13,8 @@ model: sonnet
 
 # Quick Design
 
+> **Ngôn ngữ (CLAUDE.md, Language rule):** viết nội dung tài liệu bằng **tiếng Việt**; giữ nguyên tiêu đề mục của template, mã, tên tệp, hex, token verdict. Khi giao cho agent soạn văn bản, ghi rõ trong brief: viết tiếng Việt.
+
 This is the **lightweight design path** for changes that don't need a full GDD.
 Full GDD authoring via `/design-system` is the heavyweight path. Use this skill
 for work under about one week of implementation — tuning adjustments, minor

@@ -1,0 +1,24 @@
+{
+  "fallback": { "title": "Một ngày trôi qua", "text": "Một ngày nữa trôi qua êm đềm. Chú chó nằm dài ra sàn, thở phào một tiếng thật to." },
+  "secret": { "title": "Diễn viên xuất sắc", "text": "Cả nhà tròn mắt xem màn diễn không kịch bản của chú chó. Chủ vừa cười vừa vỗ tay: giải Oscar thuộc về con rồi!" },
+  "bosses": {
+    "chanh-vang": [
+      { "title": "Ngôi sao cả khu phố", "text": "Chanh Vàng chạy một vòng khu phố, ai cũng ngoái lại vẫy tay. Tối về, chủ treo hẳn tấm ảnh của nó lên tường." },
+      { "title": "Chú chó được lòng hàng xóm", "text": "Chanh Vàng làm cả ngày vui vẻ, chỉ hơi lỡ đuôi quét đổ một cốc nước. Chủ xoa đầu: lần sau nhẹ đuôi thôi nhé." },
+      { "title": "Nhiệt tình quá đà", "text": "Chanh Vàng hăng hái đến mức việc gì cũng làm hơi lố. Chủ cười trừ và dọn dẹp, vẫn không giận chút nào." },
+      { "title": "Ngày lăn lóc đáng yêu", "text": "Chanh Vàng bận lăn lộn trên sàn nên chẳng làm nên trò trống gì. Chủ bật cười, ôm nó vào lòng." }
+    ],
+    "thay-do": [
+      { "title": "Người gác đêm huyền thoại", "text": "Thầy Đồ làm mọi việc đâu ra đấy, đến tối còn ngồi canh cửa. Cả xóm gọi nó là bậc thầy của sự đáng tin." },
+      { "title": "Học trò chăm chỉ", "text": "Thầy Đồ làm gần đủ mọi việc, chỉ sai một nhịp ở khúc cuối. Nó thở dài rồi tự hứa mai sẽ làm tốt hơn." },
+      { "title": "Cần ôn lại bài", "text": "Thầy Đồ nghiêm túc nhưng ngày hôm nay rối như tơ vò. Nó ngồi ngẫm nghĩ dưới ánh đèn rất lâu." },
+      { "title": "Giờ ra chơi kéo dài", "text": "Thầy Đồ quên sạch bài học và chạy theo chiếc lá bay. Chủ nhìn mà không nỡ nhắc, chỉ khẽ mỉm cười." }
+    ],
+    "banh-bao": [
+      { "title": "Ngôi sao mạng xã hội", "text": "Bánh Bao lười nhưng làm đâu trúng đó, video của nó được chia sẻ khắp nơi. Chủ phải mua thêm một hộp bánh thưởng." },
+      { "title": "Mập mạp có duyên", "text": "Bánh Bao chậm rãi hoàn thành khá nhiều việc. Cái bụng tròn của nó khiến ai cũng muốn vuốt một cái." },
+      { "title": "Ngủ gật giữa chừng", "text": "Bánh Bao làm được vài việc rồi nằm lăn ra ngủ. Chủ khẽ đắp cho nó chiếc khăn ấm." },
+      { "title": "Ngày của giấc ngủ trưa", "text": "Bánh Bao dành cả ngày để tìm chỗ nằm thoải mái nhất nhà. Nó tìm được rồi, và hoàn toàn hài lòng." }
+    ]
+  }
+}

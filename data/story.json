@@ -1,0 +1,228 @@
+{
+  "scenes": [
+    {
+      "id": "kitchen",
+      "kind": "choice",
+      "chip": "Sáng · Bếp",
+      "headline": "Chủ đang nấu bữa sáng. Bạn xin ăn kiểu gì?",
+      "intro": "Chủ: Ơ, ai đứng nhìn tôi chằm chằm từ nãy thế nhỉ?",
+      "cardTitle": "{boss} đói rồi!",
+      "cardQuestion": "Làm sao để chủ cho ăn?",
+      "choices": [
+        {
+          "label": "Vẫy đuôi long lanh",
+          "icon": "tail",
+          "react": "Ôi đáng yêu quá trời! Cho con miếng thịt nè!",
+          "points": 3,
+          "endings": {
+            "chanh-vang": { "title": "Ngôi sao bữa sáng", "text": "Chanh Vàng xoay một vòng, đuôi vẫy như quạt máy. Cả bếp phải vỗ tay khen." },
+            "thay-do": { "title": "Lễ độ được thưởng", "text": "Thầy Đồ ngồi thẳng lưng, vẫy đuôi đúng ba nhịp. Chủ gật gù: biết phép tắc thế này mới ngoan." },
+            "banh-bao": { "title": "Bữa sáng no nê", "text": "Bánh Bao vẫy đuôi chậm rãi, mắt không rời cái chảo. Thịt rơi vào bát trước cả khi nó kịp nài." }
+          }
+        },
+        {
+          "label": "Ngậm bát đi theo chủ",
+          "icon": "bowl",
+          "react": "Ồ, biết tự mang bát đến cơ à? Giỏi lắm!",
+          "points": 2,
+          "endings": {
+            "chanh-vang": { "title": "Người phục vụ nhiệt tình", "text": "Chanh Vàng ngậm bát chạy lòng vòng, làm rơi bát hai lần. Chủ cười, đành đổ thức ăn vào." },
+            "thay-do": { "title": "Có kỷ luật", "text": "Thầy Đồ đặt bát ngay ngắn dưới chân chủ rồi lùi ra chờ. Chủ khen: ít ra có kỷ luật." },
+            "banh-bao": { "title": "Mang bát nặng nhọc", "text": "Bánh Bao lê cái bát từng bước, thở phì phò. Chủ thương tình đổ đầy ngay." }
+          }
+        },
+        {
+          "label": "Sủa thật to",
+          "icon": "bark",
+          "react": "Rồi rồi, nhỏ tiếng thôi! Sắp xong rồi mà!",
+          "points": 1,
+          "endings": {
+            "chanh-vang": { "title": "Giọng ca đòi ăn", "text": "Chanh Vàng sủa một tràng như hát opera. Chủ bịt tai, ném cho nửa miếng bánh để yên." },
+            "thay-do": { "title": "Bị nhắc nhở", "text": "Thầy Đồ sủa một tiếng dõng dạc rồi thôi. Chủ liếc nhìn nghiêm: lần sau xin cho đàng hoàng." },
+            "banh-bao": { "title": "Sủa xong lại nằm", "text": "Bánh Bao sủa hai tiếng rồi mệt, nằm vật xuống sàn. Chủ lắc đầu, chia cho một miếng nhỏ." }
+          }
+        },
+        {
+          "label": "Nằm vật ra giả chết đói",
+          "icon": "sleep",
+          "react": "Ơ... con có sao không? Thôi, dậy đi, lại đây.",
+          "points": 0,
+          "endings": {
+            "chanh-vang": { "title": "Diễn quá lố", "text": "Chanh Vàng nằm được đúng ba giây rồi bật dậy đuổi đuôi. Chủ bật cười, chẳng ai còn tin vở kịch." },
+            "thay-do": { "title": "Vở kịch thất bại", "text": "Thầy Đồ nằm im như tượng, một mắt hé nhìn. Chủ khoanh tay: Thầy mà cũng diễn sao?" },
+            "banh-bao": { "title": "Ngủ luôn cho tiện", "text": "Bánh Bao nằm xuống và ngủ thật. Chủ phải đánh thức mới chịu ăn." }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pettown",
+      "kind": "choice",
+      "chip": "Trưa · Pet Town",
+      "headline": "Chú chủ tiệm hỏi: bạn muốn món đồ chơi nào?",
+      "intro": "Chủ: Hôm nay Pet Town có đủ thứ. Con chọn một món đi!",
+      "cardTitle": "{boss} vào tiệm",
+      "cardQuestion": "Chọn món đồ chơi nào?",
+      "choices": [
+        {
+          "label": "Xương gặm",
+          "icon": "bone",
+          "react": "Chọn chuẩn! Chiếc xương này gặm cả tuần chưa hết!",
+          "points": 3,
+          "endings": {
+            "chanh-vang": { "title": "Chiến lợi phẩm", "text": "Chanh Vàng ngậm xương diễu một vòng cửa hàng cho ai cũng thấy. Chủ khen rối rít." },
+            "thay-do": { "title": "Lựa chọn khôn ngoan", "text": "Thầy Đồ ngửi xương, gật đầu một cái. Chủ nói: con biết thứ gì đáng giá." },
+            "banh-bao": { "title": "Đúng gu", "text": "Bánh Bao ôm khúc xương như ôm báu vật, không chịu buông suốt đường về." }
+          }
+        },
+        {
+          "label": "Bóng chít chít",
+          "icon": "ball",
+          "react": "Quả bóng này vui lắm! Lát nữa ra sân chơi nhé!",
+          "points": 2,
+          "endings": {
+            "chanh-vang": { "title": "Chít chít cả chiều", "text": "Chanh Vàng bóp bóng kêu không ngừng. Chủ bắt đầu hối hận, nhưng vẫn cười." },
+            "thay-do": { "title": "Tạm chấp nhận", "text": "Thầy Đồ bóp thử một lần, nhíu mày vì tiếng kêu. Chủ bảo: không sao, mua cũng được." },
+            "banh-bao": { "title": "Bóng để làm gối", "text": "Bánh Bao nằm đè lên quả bóng, mỗi lần trở mình lại kêu chít. Chủ phì cười." }
+          }
+        },
+        {
+          "label": "Gà cao su",
+          "icon": "chicken",
+          "react": "Gà cao su hả? Cũng được, nhìn buồn cười ghê.",
+          "points": 1,
+          "endings": {
+            "chanh-vang": { "title": "Gà bay", "text": "Chanh Vàng tung con gà lên trời rồi đuổi theo. Chủ đành đi nhặt hộ." },
+            "thay-do": { "title": "Hơi trẻ con", "text": "Thầy Đồ nhìn con gà cao su với vẻ phán xét. Chủ gãi đầu: thôi, mua cho con vậy." },
+            "banh-bao": { "title": "Nhai cho đỡ buồn", "text": "Bánh Bao nhai chân gà cao su, hy vọng nó là món ăn. Chủ đành chịu." }
+          }
+        },
+        {
+          "label": "Cắp dép ông chủ tiệm",
+          "icon": "slipper",
+          "react": "Ê ê! Trả dép đây! Con hư quá đi mất!",
+          "points": 0,
+          "endings": {
+            "chanh-vang": { "title": "Kẻ trộm dễ thương", "text": "Chanh Vàng chạy khắp tiệm với chiếc dép trên miệng, ông chủ rượt theo. Chủ xấu hổ rối rít xin lỗi." },
+            "thay-do": { "title": "Mất mặt cả nhà", "text": "Thầy Đồ trả dép với vẻ điềm tĩnh như chưa có gì xảy ra. Chủ thì đỏ bừng mặt." },
+            "banh-bao": { "title": "Dép ngon quá", "text": "Bánh Bao gặm dép chậm rãi ngay giữa tiệm. Ông chủ đành tặng luôn chiếc dép." }
+          }
+        }
+      ]
+    },
+    {
+      "id": "yard",
+      "kind": "fetch",
+      "chip": "Chiều · Sân nhặt bóng",
+      "headline": "Nhặt thật nhiều bóng mang về cho chủ!",
+      "intro": "Chủ: Chiều nay ra sân chơi! Mang bóng về cho tôi nhé!",
+      "fetchSeconds": 60
+    },
+    {
+      "id": "livingroom",
+      "kind": "choice",
+      "chip": "Tối · Phòng khách",
+      "headline": "Có tiếng động lạ ngoài cửa sổ. Bạn làm gì?",
+      "intro": "Chủ (thì thầm): Suỵt... hình như có người đang rình ngoài kia.",
+      "cardTitle": "Có trộm!",
+      "cardQuestion": "{boss} làm gì bây giờ?",
+      "cardAlert": true,
+      "choices": [
+        {
+          "label": "Đuổi theo",
+          "icon": "run",
+          "react": "Đuổi nó đi! Con là người hùng của nhà mình!",
+          "points": 3,
+          "endings": {
+            "chanh-vang": { "title": "Người hùng chớp nhoáng", "text": "Chanh Vàng phóng qua cửa nhanh như tên bắn. Tên trộm bỏ chạy, hóa ra chỉ là con mèo hàng xóm." },
+            "thay-do": { "title": "Người gác cổng", "text": "Thầy Đồ lao ra rồi dừng đúng ranh giới nhà. Bóng đen biến mất, nhà an toàn." },
+            "banh-bao": { "title": "Anh hùng chậm rãi", "text": "Bánh Bao lạch bạch chạy ra khi kẻ lạ đã đi mất. Nhưng cả nhà vẫn tin nhờ nó nên nhà mới yên." }
+          }
+        },
+        {
+          "label": "Sủa inh ỏi",
+          "icon": "bark",
+          "react": "Giỏi lắm! Sủa nữa đi, cho nó biết nhà này có chủ!",
+          "points": 2,
+          "endings": {
+            "chanh-vang": { "title": "Còi báo động sống", "text": "Chanh Vàng sủa cả đêm. Tên lạ chạy mất, hàng xóm cũng thức giấc." },
+            "thay-do": { "title": "Tiếng sủa uy lực", "text": "Thầy Đồ sủa ba tiếng trầm. Ngoài cửa sổ im bặt, đúng như ông muốn." },
+            "banh-bao": { "title": "Sủa trong cơn buồn ngủ", "text": "Bánh Bao sủa vài tiếng rồi ngáp. Kẻ lạ vẫn bỏ chạy vì giật mình." }
+          }
+        },
+        {
+          "label": "Ngồi nhìn chằm chằm",
+          "icon": "eye",
+          "react": "Ngầu quá... ánh mắt đó làm tôi cũng rợn.",
+          "points": 2,
+          "endings": {
+            "chanh-vang": { "title": "Nhìn mà run", "text": "Chanh Vàng cố ngồi yên, đuôi giật giật suốt. Tên lạ nhìn thấy ánh mắt, tự bỏ đi." },
+            "thay-do": { "title": "Ánh mắt phán xét", "text": "Thầy Đồ nhìn thẳng ra cửa sổ không chớp mắt. Bóng đen ngoài kia lùi dần." },
+            "banh-bao": { "title": "Nhìn rồi ngủ gật", "text": "Bánh Bao nhìn chằm chằm vài phút rồi gục đầu xuống. Nhà vẫn bình yên." }
+          }
+        },
+        {
+          "label": "Vẫy đuôi làm quen",
+          "icon": "tail",
+          "react": "Ơ, con định kết bạn với kẻ lạ thật hả?",
+          "points": 0,
+          "endings": {
+            "chanh-vang": { "title": "Bạn mới của cả xóm", "text": "Chanh Vàng nhảy cẫng lên chào hỏi. Kẻ lạ hóa ra là người giao hàng, và được chào đón nồng nhiệt." },
+            "thay-do": { "title": "Hiếm khi mềm lòng", "text": "Thầy Đồ vẫy đuôi một lần, rồi nghiêm mặt lại như chưa từng. Chủ nín cười." },
+            "banh-bao": { "title": "Chia bánh cho người lạ", "text": "Bánh Bao vẫy đuôi mời kẻ lạ vào nhà. Kẻ lạ cười, để lại nguyên túi bánh." }
+          }
+        }
+      ]
+    }
+  ],
+  "bosses": {
+    "chanh-vang": {
+      "name": "Chanh Vàng",
+      "breed": "Bull Terrier",
+      "personality": "tăng động, điệu đà, mê được khen",
+      "trait": "tăng động, điệu đà, mê được khen",
+      "tags": ["Năng lượng cao", "Hay đuổi đuôi", "Bướng", "Da mỏng"],
+      "perk": "Chạy nhanh hơn, nhưng không đứng yên được lâu",
+      "speedMultiplier": 1.3,
+      "bonusSeconds": 0,
+      "bodyRadius": 0.25,
+      "color": "#FFD166",
+      "tint": "#FFE9A8",
+      "pawColor": "#E8D23A",
+      "signature": "fidget",
+      "guardScenes": []
+    },
+    "thay-do": {
+      "name": "Thầy Đồ",
+      "breed": "Xoloitzcuintli",
+      "personality": "điềm đạm, nghiêm khắc, hay phán xét",
+      "trait": "điềm đạm, nghiêm khắc, hay phán xét",
+      "tags": ["Dễ cháy nắng", "Sợ lạnh", "Cảnh giác", "Giữ nhà giỏi"],
+      "perk": "Cảnh giác cao, giữ nhà giỏi",
+      "speedMultiplier": 1.0,
+      "bonusSeconds": 0,
+      "bodyRadius": 0.25,
+      "color": "#A2A3AA",
+      "tint": "#E4E5EA",
+      "pawColor": "#4A4A52",
+      "signature": "guard",
+      "guardScenes": ["livingroom"]
+    },
+    "banh-bao": {
+      "name": "Bánh Bao",
+      "breed": "chưa chốt (chó béo da nhăn)",
+      "personality": "ham ăn, lười, tỉnh bơ",
+      "trait": "ham ăn, lười, tỉnh bơ",
+      "tags": ["Mũi rất thính", "Chậm", "Hay kẹt khe cửa"],
+      "perk": "Chậm hơn, nhưng mỗi lượt nhặt bóng được thêm 1 giây",
+      "speedMultiplier": 0.7,
+      "bonusSeconds": 1,
+      "bodyRadius": 0.30,
+      "color": "#E9C9A4",
+      "tint": "#F6E0C8",
+      "pawColor": "#E6D3B0",
+      "signature": "scent",
+      "guardScenes": []
+    }
+  }
+}

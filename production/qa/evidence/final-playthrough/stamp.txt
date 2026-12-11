@@ -1,0 +1,6 @@
+Reviewed-Content-Hash: src/engine/game/game-app.ts fe9767a1f6cf9a603bd2ab72dc21584d343dad9f
+Reviewed-Content-Hash: src/engine/game/scene-builder.ts 088841090b539947306caf113390797d2565c12a
+Reviewed-Content-Hash: src/game/situation/look.ts 23fcaf7027baa04f6ae29cc84c1df475dc5bb8f2
+Reviewed-Content-Hash: src/game/world/scene-layout.ts 599977534856f5f1cb040a3ded435d6c6a796319
+Reviewed-Content-Hash: data/config.json bb4034068e8c17067323282b3454a0291512054b
+Reviewed-Content-Hash: data/scenes/pettown.json c84d0c340b84c1aef250dfdf92ad43ecd4f72a60

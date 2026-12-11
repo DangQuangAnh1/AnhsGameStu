@@ -17,6 +17,8 @@ to wait. A skipped or dismissed question is not an answer: ask again in plain te
 
 # Create Epics
 
+> **Ngôn ngữ (CLAUDE.md, Language rule):** viết nội dung tài liệu bằng **tiếng Việt**; giữ nguyên tiêu đề mục của template, mã, tên tệp, hex, token verdict. Khi giao cho agent soạn văn bản, ghi rõ trong brief: viết tiếng Việt.
+
 An epic is a bounded body of work for one architectural module: **what** gets built
 and which decisions govern it. How to build it is for the stories. Run it once per
 layer as development reaches that layer: Feature epics written before Core is

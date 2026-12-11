@@ -1,0 +1,411 @@
+# Where each file in assets/ came from, one entry per file, added with it. The field names are the
+# same as a one-shot's provenance record, so a grown game's entries carry over.
+# The game imports its assets in the code, so this file never enters a build.
+# - path: assets/hit.wav      # relative to the project root
+#   origin: ai                # ai | bought | cc0 | you | outsourced | template | plugin | licensed | code | unknown
+#   tool: "what made or fetched it: the generator, or the script for code"
+#   model: "the model ID, when a model made it or an AI wrote its code"
+#   source: {vendor: "who made or sold it", product: "its name", url: "where from"}   # a download
+#   licence: {id: CC0-1.0}    # a download: the SPDX id where one exists
+#   date: 2026-01-31
+#   ships: true               # false for a file only the build uses
+#   placeholder: true         # until it is replaced, with _ph before the extension; leave the line out otherwise
+- path: assets/models/char-chu-nha.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_people.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/char-ten-trom.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_people.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/env-bep.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_rooms.py, story world-asset-loading/005; v7 2026-12-11: sàn gạch hoa = 1 quad + texture lặp 0,3 m (env-bep-floor-tile), gờ tường cùng tông)"
+  model: claude-opus-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/env-san.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_rooms.py, story world-asset-loading/005)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/prop-bong.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/prop-bat-an.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/prop-ban-bep.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/prop-ghe-dau.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/prop-bep-gas.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/prop-am-tich.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/prop-dep-to-ong.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/prop-hang-rao.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/prop-chau-cay.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_props.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/char-chanh-vang.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_chanh_vang.py)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+# ---- story world-asset-loading/005 (expanded maps) and 006 (model review): derived models
+- path: assets/models/char-boss-banh-bao.glb
+  origin: ai
+  tool: "Blender 4.2 re-scale/re-origin of demo/boss-banh-bao.glb to true size, feet at y=0, facing -Z (story world-asset-loading/006)"
+  derived_from: [assets/models/demo/boss-banh-bao.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/char-boss-chanh-vang.glb
+  origin: ai
+  tool: "Blender 4.2 re-scale/re-origin of demo/boss-chanh-vang.glb to true size, feet at y=0, facing -Z (story world-asset-loading/006)"
+  derived_from: [assets/models/demo/boss-chanh-vang.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/char-boss-thay-do.glb
+  origin: ai
+  tool: "Blender 4.2 re-scale/re-origin of demo/boss-thay-do.glb to true size, feet at y=0, facing -Z (story world-asset-loading/006)"
+  derived_from: [assets/models/demo/boss-thay-do.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/env-pettown.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_rooms.py, story world-asset-loading/005; v7 2026-12-11: tường kem, tường phải mở ra phố (mái hiên sọc, nhà, cột điện, xe máy))"
+  model: claude-opus-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/env-phong-khach.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/build_rooms.py, story world-asset-loading/005)"
+  model: claude-sonnet-5-5
+  date: 2026-12-11
+  ships: true
+- path: assets/models/npc-chu-nha.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/nv-chu-nha.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/npc-chu-tiem.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/nv-chu-tiem.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/npc-ten-trom.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/nv-ten-trom.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-am-tra.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/am-tra-3d.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-ban-go.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/ban-bep-go.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-ban-tra-go.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/ban-tra-go.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-bao-thuc-an-vang-3d.glb
+  origin: ai
+  tool: "copy of demo/bao-thuc-an-vang-3d.glb (img-to-3d: Hunyuan3D-2mv + Blender projection); not placed in any scene yet"
+  derived_from: [assets/models/demo/bao-thuc-an-vang-3d.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-bat-inox.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/bat-an-inox.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-bep-ga-doi.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/bep-ga.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-binh-gas.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/binh-gas-3d.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-binh-hoa.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/binh-men-lam.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-bon-rua.glb
+  origin: cc0
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/kitchen-sink.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-cay-canh.glb
+  origin: cc0
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/houseplant-3.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-cay-lon.glb
+  origin: cc0
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/houseplant-1.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-chong-bat.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/chong-bat-nhua.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-cua-chop.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/cua-chop-xanh.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-cua-xep.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/cua-xep-sat.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-den-dung.glb
+  origin: cc0
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/light-floor1.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-dep-den.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/dep-tong-den.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-ghe-ban-go.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/ban-ghe-go.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-ghe-nhua-do.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/ghe-dau-do.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-ghe-nhua-xanh.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/ghe-dau-xanh.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-gia-day.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/gia-day-dat.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-ke-dep.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/ke-dep.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-ke-treo-bep.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/ke-treo-bep.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-ke-tui.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/ke-hang-go.glb, assets/models/demo/bao-thuc-an-vang.glb, assets/models/demo/bao-thuc-an-xanh.glb, assets/models/demo/bao-thuc-an-do.glb, assets/models/demo/bao-thuc-an-tim.glb, assets/models/demo/bao-thuc-an-cam.glb, assets/models/demo/bao-thuc-an-la.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-lich.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/lich-treo-tuong.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-long-chim.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/long-chim.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-phich-do.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/phich-nuoc-do.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-quat-tran.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/quat-tran.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-quay-do-choi-a.glb
+  origin: ai
+  tool: "blender-scripting skill (Blender 4.2.23 bpy script tools/assets/prep_props.py: flatten, scale, origin at floor; v7 2026-12-11: kính = material thứ 2 prop-quay-do-choi-a-glass, đồ chơi trong tủ, gà cao su 0,15 m)"
+  model: claude-opus-5-5
+  derived_from: [assets/models/demo/quay-kinh.glb, assets/models/demo/bong-cham-do.glb, assets/models/demo/bong-cham-xanh.glb, assets/models/demo/bong-soc.glb, assets/models/demo/bong-gai-xanh.glb, assets/models/demo/xuong-do.glb, assets/models/demo/xuong-trang.glb, assets/models/demo/xuong-xanh.glb, assets/models/demo/ga-cao-su.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-quay-do-choi-b.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/quay-kinh.glb, assets/models/demo/bong-cham-xanh.glb, assets/models/demo/bong-cham-do.glb, assets/models/demo/bong-soc.glb, assets/models/demo/xuong-xanh.glb, assets/models/demo/xuong-do.glb, assets/models/demo/ga-cao-su.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-quay-kinh.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/quay-kinh.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-sofa-go.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/sofa-go.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-tham.glb
+  origin: cc0
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/carpet-1.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-tivi-ke.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/tu-tho.glb, assets/models/demo/tivi-crt.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-tu-bep-2ngan.glb
+  origin: cc0
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/kitchen-2-drawers.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-tu-bep-3ngan.glb
+  origin: cc0
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/kitchen-3-drawers.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-tu-lanh.glb
+  origin: cc0
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/kitchen-fridge.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"
+- path: assets/models/prop-tu-tho.glb
+  origin: ai
+  tool: "Blender 4.2.23 bpy script tools/assets/prep_props.py (flatten, scale, origin at floor)"
+  derived_from: [assets/models/demo/tu-tho.glb]
+  date: 2026-12-11
+  ships: true
+  note: "tạo trước khung 24h — chờ ban tổ chức (ADR-0005)"

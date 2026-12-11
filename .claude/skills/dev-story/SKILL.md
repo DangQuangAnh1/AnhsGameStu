@@ -49,10 +49,12 @@ Checklist (copy it and tick as you go):
 ## Phase 1: The story
 
 The text typed after the skill name is the story path. With nothing typed, take the
-story the checkpoint in `production/session-state/active.md` names and confirm it:
-"Continuing work on [title] — is that correct?" None there: ask "Which story are we
-implementing?" with the `TODO` rows of `bash .claude/scripts/story-facts.sh --all`
-as options. No story file under `production/epics/` at all: stop with
+story the checkpoint in `production/session-state/active.md` names. None there: take
+the first story of `production/sprint-status.yaml` whose status is `ready-for-dev`
+(file order), else the first `TODO` row of `bash .claude/scripts/story-facts.sh --all`
+whose dependencies are Complete. Say which story you took in one line and go on;
+at `autonomous` and `guided` never ask which story or "is that correct?". Only at
+`collaborative`: confirm it with one question. No story file under `production/epics/` at all: stop with
 "No stories found in `production/epics/` — run `/create-stories [epic-slug]` to make them (at `standard` and `full`, run `/create-epics` first if there is no epic yet)."
 
 `bash .claude/scripts/story-facts.sh <story-path>` gives its type, layer, TR-IDs,
@@ -111,7 +113,7 @@ Any stop above: no agent runs. Go to Phase 7 and write the BLOCKED checkpoint.
 
 ## Phase 3: Mark it In Progress
 
-Before any agent, ask once: "May I mark this story In Progress? This sets `Status`
+At `autonomous` and `guided`, do not ask: mark it, say so in one line, and go on. Only at `collaborative`, before any agent, ask once: "May I mark this story In Progress? This sets `Status`
 and `Last Updated` in [story path] and its entry in `production/sprint-status.yaml`,
 and at the end lists the files changed under its `## Files`." Leave the sprint file
 out of the question when it does not exist. Put what you will do next before the
@@ -169,6 +171,24 @@ paste whole documents into it.
   4. The control manifest's [Layer] Layer Rules, by section.
   5. `naming.*` in `project.yaml` and the `perf_budgets` line above.
   6. The test file path from the story's Test Evidence section.
+  7. **The design reference**, for every story with a visual surface (Visual/Feel,
+     UI, a scene, an asset, a character): every file in `design/art/reference/`
+     (the user's Figma moodboard and its notes). Tell the agent: "Open these
+     first; what you build must look like them; compare each screenshot with them
+     and fix differences before reporting." No folder or no files: say
+     `Design reference: NONE in design/art/reference/` in the summary, never
+     silently.
+  8. **The studio skills the work needs**, by path: any Blender, 3D or image step
+     names `.claude/skills/blender-scripting/SKILL.md`,
+     `.claude/skills/blender-render-automation/SKILL.md` or
+     `.claude/skills/img-to-3d/SKILL.md`; an asset spec names
+     `.claude/skills/asset-spec/SKILL.md`. Invoke each with the Skill tool
+     yourself before handing out (CLAUDE.md, Skill-first rule), then tell the agent
+     "Read and follow [paths]; your report names which skill each step used."
+     Existing assets (`assets/models/`, `assets/models/demo/`) are reused before
+     anything new is made.
+  9. **Turn budget:** tell the agent to report what is done and what is left
+     before it runs out of turns, and to put the run-and-look step before polish.
 - **Tests,** by `qa.level`, for Logic and Integration stories:
   - `minimal`: "Do not write a test file for this story — test evidence is waived at
     `qa.level: minimal`." Say it: an omitted line and a forgotten one look the same
@@ -255,7 +275,10 @@ straight into the scene the story touched, capture a screenshot straight into
 `production/qa/evidence/[story-slug]/` (`[story-slug]` is the story file's name
 without `.md`; `mkdir -p` the folder first), stamp it with
 `bash .claude/scripts/review-receipts.sh hash <each changed file> > production/qa/evidence/[story-slug]/stamp.txt`,
-then open the image and compare it with the criteria. Not waived at `qa.level:
+then open the image and compare it with the criteria and, when
+`design/art/reference/` has files, with that reference side by side: a scene or
+screen that does not look like the reference is not OBSERVED, it is a finding to
+fix. Not waived at `qa.level:
 minimal`. Report exactly one line, plain text starting `Run result:` (no bold:
 `/story-done` reads it as written):
 

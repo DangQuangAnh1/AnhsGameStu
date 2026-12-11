@@ -11,6 +11,8 @@ model: sonnet
 
 # Asset Spec
 
+> **Ngôn ngữ (CLAUDE.md, Language rule):** viết nội dung tài liệu bằng **tiếng Việt**; giữ nguyên tiêu đề mục của template, mã, tên tệp, hex, token verdict. Khi giao cho agent soạn văn bản, ghi rõ trong brief: viết tiếng Việt.
+
 
 
 If no argument is provided, check whether `design/assets/entity-inventory.md` exists:

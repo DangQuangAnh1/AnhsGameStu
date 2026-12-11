@@ -5,11 +5,11 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## Technology Stack
 
-- **Engine**: [CHOOSE: Web / Godot 4 / Unity / Unreal Engine 5]
-- **Language**: [CHOOSE: TypeScript / GDScript / C# / C++ / Blueprint]
+- **Engine**: Web (Vite 8.3.4, TypeScript 7.0.2, three.js 0.186.1; Immersive Web SDK to be added by ADR for WebXR)
+- **Language**: TypeScript
 - **Version Control**: Git with trunk-based development
-- **Build System**: [SPECIFY after choosing engine]
-- **Asset Pipeline**: [SPECIFY after choosing engine]
+- **Build System**: Vite — `npm run build` for `dist/`, `npm run build:single` for one self-contained HTML file
+- **Asset Pipeline**: plain files in `assets/`, imported in the code (.glb models from the Blender skills, see `assets/provenance.yaml`)
 
 > **Note**: Engine-specialist agents exist for Godot, Unity, and Unreal with
 > dedicated sub-specialists. Use the set matching your engine.
@@ -25,6 +25,7 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
      step and /project-settings (engine.name) write
      @docs/engine-reference/<engine>/VERSION.md here for the chosen engine. Skills
      that need the pinned version read that file on demand either way. -->
+@docs/engine-reference/web/VERSION.md
 
 
 ## Technical Preferences
@@ -44,8 +45,8 @@ after it runs `project.yaml` holds the real values.
 
 ## Collaboration Protocol
 
-**User-driven collaboration, not autonomous execution.**
-Every task follows: **Question -> Options -> Decision -> Draft -> Approval**
+**Collaboration protocol (superseded by the No-questions rule below).**
+The template's default is: **Question -> Options -> Decision -> Draft -> Approval**
 
 - Agents MUST ask "May I write this to [filepath]?" before using Write/Edit tools
   (exempt: `active.md` appends, agent memory, a subagent's new file at the path
@@ -62,6 +63,49 @@ See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for full protocol and examples.
 
 > **First session?** Say "make me a game" (`/prototype`), or run `/start` to begin
 > the guided onboarding flow.
+
+### Language rule (applies to every reply, document and subagent brief)
+
+The user speaks Vietnamese. Reply to them in Vietnamese. Design documents
+(game concept, art bible, GDDs, UX specs, ADRs, epics, stories, sprint plans,
+QA notes) are written in **Vietnamese**. Keep in English: the template's
+section headings and field labels (skills grep for them, so never translate
+or rename a heading), code, identifiers, file names, config keys, hex values,
+verdict tokens (APPROVE / PASS / NOT ASSESSED ...) and engine/API terms. When a
+skill spawns an agent to draft prose, tell the agent in its brief to write in
+Vietnamese. An existing English document is not rewritten unless asked.
+
+### No-questions rule (user's standing order, 2026-12-11)
+
+The user does not want to be asked anything. `project.yaml` sets
+`modes.automation: autonomous` and `automation_always_ask: [none]`; the override is
+spelled out in `.claude/docs/automation-modes.md` ("No-questions override"). In every
+skill and every reply: decide, log the choice, and continue. Never use
+`AskUserQuestion`, never end a reply on a question or a "May I ...?". That includes
+ADR acceptance, gate CONCERNS, scope cuts, which story next, and "what next" menus:
+print the next command instead. The exempt skills (`gate-check`, `setup-engine`) obey
+it too. Hard limits that remain, with no question asked: no commits or pushes, nothing
+published or sent outward, no permanent deletion, no spending money; say what was left
+undone. If an action cannot proceed, report it as a statement with the next command.
+
+### Skill-first rule (applies to every game task, prototype branches and worktrees too)
+
+**Coordinate through `/pm`** (`.claude/skills/pm/SKILL.md`): read it before handing
+work to any agent and follow its 9-step checklist (skill invoked, Figma reference in
+`design/art/reference/` opened, existing assets reused, full brief, own checks, own
+look against the reference). A step with no check line logged did not run.
+
+Game work starts from a skill in `.claude/skills/`, never from hand-written code.
+Before writing code, a design doc or an asset, name the skill that covers the step
+and invoke it with the Skill tool. A user's "làm full", "just build it" or "do
+everything" speeds the skill flow up; it does not replace it.
+
+`/start` → `/setup-engine` → `/art-bible` → `/map-systems` → `/design-system` →
+`/ux-design` → `/create-architecture` → `/create-epics` → `/create-stories` →
+`/dev-story` → `/story-done` (+ `/code-review`, `/gate-check`). A quick build is
+`/prototype`; assets go through `/asset-spec` and the Blender skills. Evidence
+screenshots are kept in `production/qa/evidence/`. After a context compaction,
+re-read `production/session-state/active.md` and the user's feedback memory first.
 
 ## Coding Standards
 

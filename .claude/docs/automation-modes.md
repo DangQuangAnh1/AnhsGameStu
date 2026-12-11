@@ -175,6 +175,31 @@ of the six categories above.
 
 ---
 
+## No-questions override (this project, user's standing order)
+
+When `modes.automation: autonomous` AND `modes.automation_always_ask` is `[none]`,
+the user has ordered **zero questions**. Skills in this project then:
+
+- never call `AskUserQuestion` and never end a turn on a question: pick the
+  recommended option, `log_decision` it, and continue. This covers ADR acceptance,
+  gate CONCERNS acceptance (the gate report records the accepted risks), scope
+  cuts, schema edits, dependency overrides, "May I write ...?" and "What next?"
+  menus (print the next command instead).
+- treat the **exempt skills** below (`gate-check`, `setup-engine`, `hotfix`,
+  `day-one-patch`) as autonomous too, not collaborative.
+- stop and report (never ask) only when the work is impossible: a missing input,
+  a failing check, or a user-typed-only command (`/dev-story`, `/story-done`).
+  A report is a statement with the next command, not a question.
+- Still never do, with or without a question: `git commit`/`push`, publishing
+  or sending anything outward, permanent deletion, or spending the user's money.
+  Those need the user's own instruction in chat; the skill skips that step and
+  says what was left undone.
+
+This section outranks the per-mode rules above for this project. Removing
+`automation_always_ask: [none]` from `project.yaml` restores them.
+
+---
+
 ## Exemptions — Skills That Ignore the Automation Setting
 
 These skills always behave as `collaborative` regardless of the setting:

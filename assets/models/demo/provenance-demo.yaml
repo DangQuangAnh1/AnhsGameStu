@@ -1,0 +1,445 @@
+# Where each file in assets/ came from, one entry per file, added with it. The field names are the
+# same as a one-shot's provenance record, so a grown game's entries carry over.
+# The game imports its assets in the code, so this file never enters a build.
+# - path: assets/hit.wav      # relative to the project root
+#   origin: ai                # ai | bought | cc0 | you | outsourced | template | plugin | licensed | code | unknown
+#   tool: "what made or fetched it: the generator, or the script for code"
+#   model: "the model ID, when a model made it or an AI wrote its code"
+#   source: {vendor: "who made or sold it", product: "its name", url: "where from"}   # a download
+#   licence: {id: CC0-1.0}    # a download: the SPDX id where one exists
+#   date: 2026-01-31
+#   ships: true               # false for a file only the build uses
+#   placeholder: true         # until it is replaced, with _ph before the extension; leave the line out otherwise
+
+- path: assets/models/bookshelf.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Bookshelf.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/carpet-1.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Carpet_1.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/casual-male.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Animated Character: glTF/Casual_Male.gltf", url: https://quaternius.com/packs/ultimatedanimatedcharacter.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/chair.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Furniture: OBJ/Chair.obj", url: https://quaternius.com/packs/ultimatefurniture.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/couch-large1.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Couch_Large1.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/door-1.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Door_1.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/houseplant-1.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Houseplant_1.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/houseplant-3.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Houseplant_3.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/husky.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Animated Animals: glTF/Husky.gltf", url: https://quaternius.com/packs/ultimateanimatedanimals.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/kitchen-2-drawers.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Kitchen_2Drawers.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/kitchen-3-drawers.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Kitchen_3Drawers.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/kitchen-fridge.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Kitchen_Fridge.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/kitchen-oven.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Kitchen_Oven.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/kitchen-sink.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Kitchen_Sink.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/light-floor1.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Light_Floor1.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/shelf-small1.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Shelf_Small1.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/table-round-small.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Table_RoundSmall.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/table.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Furniture: OBJ/Table.obj", url: https://quaternius.com/packs/ultimatefurniture.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+- path: assets/models/window-large1.glb
+  origin: cc0
+  tool: "obj2gltf / gltf-pipeline, via /home/bss/Atk/pawspective-assets/tools/build.mjs"
+  source: {vendor: Quaternius, product: "Ultimate Home Interior: OBJ/Window_Large1.obj", url: https://quaternius.com/packs/ultimatehomeinterior.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-04
+  ships: true
+
+- path: assets/models/boss-chanh-vang.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv turbo (shape) + Blender 4.2 projection bake (colour); single front view, back is filled with mean fur colour; eyes added as geometry by tools/img3d/add_eyes.py where the photo projection smeared them"
+  model: "Hunyuan3D-2mv (Tencent Hunyuan Community licence: not for EU/UK/KR, over 1M MAU needs Tencent's permission)"
+  source: {vendor: "team", product: "Paw-spective Moodboard (Figma), frame boss-chanh-vang", url: "https://www.figma.com/design/K5PHg5cu3zVfTaEnCRUBbc/Paw-spective-Moodboard"}
+  date: 2026-12-10
+  ships: true
+- path: assets/models/boss-thay-do.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv turbo (shape) + Blender 4.2 projection bake (colour); single front view, back is filled with mean fur colour; eyes added as geometry by tools/img3d/add_eyes.py where the photo projection smeared them"
+  model: "Hunyuan3D-2mv (Tencent Hunyuan Community licence: not for EU/UK/KR, over 1M MAU needs Tencent's permission)"
+  source: {vendor: "team", product: "Paw-spective Moodboard (Figma), frame boss-thay-do", url: "https://www.figma.com/design/K5PHg5cu3zVfTaEnCRUBbc/Paw-spective-Moodboard"}
+  date: 2026-12-10
+  ships: true
+- path: assets/models/boss-banh-bao.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv turbo (shape) + Blender 4.2 projection bake (colour); single front view, back is filled with mean fur colour; eyes added as geometry by tools/img3d/add_eyes.py where the photo projection smeared them"
+  model: "Hunyuan3D-2mv (Tencent Hunyuan Community licence: not for EU/UK/KR, over 1M MAU needs Tencent's permission)"
+  source: {vendor: "team", product: "Paw-spective Moodboard (Figma), frame boss-banh-bao", url: "https://www.figma.com/design/K5PHg5cu3zVfTaEnCRUBbc/Paw-spective-Moodboard"}
+  date: 2026-12-10
+  ships: true
+- path: assets/models/ban-ghe-go.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/tivi-crt.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/quat-tran.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/tu-tho.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/ke-dep.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/lich-treo-tuong.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/am-chen-men-lam.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/cua-xep-sat.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+
+- path: assets/models/bao-thuc-an-cam.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bao-thuc-an-do.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bao-thuc-an-la.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bao-thuc-an-tim.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bao-thuc-an-vang.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bao-thuc-an-xanh.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bat-an-inox.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bong-cham-do.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bong-cham-xanh.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bong-gai-xanh.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bong-soc.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/dep-tong-den.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/ga-cao-su.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/ghe-dau-do.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/ghe-dau-xanh.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/ke-hang-go.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/quay-kinh.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/xuong-do.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/xuong-trang.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/xuong-xanh.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/nv-chu-tiem.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv shape + Blender texture projection from a Figma moodboard crop (shopkeeper); Tencent Hunyuan community licence applies"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/nv-chu-nha.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv shape + Blender texture projection from a Figma moodboard crop (owner); Tencent Hunyuan community licence applies"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/nv-ten-trom.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv shape + Blender texture projection from a Figma moodboard crop (thief); Tencent Hunyuan community licence applies"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bao-thuc-an-vang-3d.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv shape + Blender texture projection from a Figma moodboard crop (yellow food bag); Tencent Hunyuan community licence applies"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/binh-gas-3d.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv shape + Blender texture projection from a Figma moodboard crop (gas cylinder); Tencent Hunyuan community licence applies"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/phich-nuoc-do.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv shape + Blender texture projection from a Figma moodboard crop (red thermos); Tencent Hunyuan community licence applies"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/am-tra-3d.glb
+  origin: ai
+  tool: "img-to-3d: Hunyuan3D-2mv shape + Blender texture projection from a Figma moodboard crop (teapot); Tencent Hunyuan community licence applies"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/ban-bep-go.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/ban-tra-go.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/bep-ga.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/binh-men-lam.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/chong-bat-nhua.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/cua-chop-xanh.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/gia-day-dat.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/ke-treo-bep.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/long-chim.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/sofa-go.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true
+- path: assets/models/tu-kinh.glb
+  origin: ai
+  tool: "Blender 4.2.23 headless, tools/blender/make_assets.py (procedural geometry and 128x128 texture, no external art)"
+  model: "claude-sonnet-5-5"
+  date: 2026-12-10
+  ships: true

@@ -1,0 +1,74 @@
+# data/config.json notes
+
+Each tuning value is `{ value, min, max, step }`.
+
+- `seed`: RNG seed for gameplay randomness.
+- `volume`: master volume, 0 to 1.
+- `speed`: scaffold sample game speed (not used by the dog game).
+- `camera_height`: eye height above the floor in metres (GDD CAMERA_HEIGHT, 0.45; safe range 0.35-0.6).
+- `mouse_sensitivity`: desktop mouse look, radians of turn per pixel.
+- `base_walk_speed`: BASE_WALK_SPEED in m/s, multiplied by Boss speedMultiplier and stick magnitude (GDD 1.0-2.5, default 1.6).
+- `stick_deadzone`: stick magnitude at or below this reads as 0, no drift (GDD 0.15).
+- `dog_radius`: DOG_RADIUS in metres, used when a Boss gives no bodyRadius (GDD 0.25, range 0.2-0.35).
+- `unstick_push_max`: max metres per frame the dog is pushed out of an obstacle it is wedged in (GDD edge case, 0.05).
+- `view_boss_speed_multiplier`: Boss speedMultiplier stand-in for the `?view=dog` debug view only (real value comes from Boss Traits).
+- `boss_fidget_after_s`: seconds Chanh Vang must stand still before the tail-chase starts (GDD FIDGET_AFTER_S 4; safe 2-8).
+- `boss_fidget_duration_s`: length of the tail-chase animation in seconds (GDD 1.5; no safe range in GDD, 1-3 chosen).
+- `boss_guard_radius_bonus`: metres added to the interact radius for Thay Do in his guardScenes (GDD GUARD_RADIUS_BONUS 0.6; safe 0-1.5).
+- `boss_scent_radius`: metres of the Banh Bao food-scent marker (GDD SCENT_RADIUS 4; safe 2-8). Data only; the Kitchen visual story reads it.
+- Boss records (speedMultiplier, bonusSeconds, bodyRadius, text) live in data/story.json -> `bosses`, camelCase keys as in the GDD/stories.
+- `scene_end_delay_s`: Day Flow SCENE_END_DELAY_S, seconds from (outcome + owner reaction done) to next scene (GDD 1.5, range 0.5-3).
+- `scene_intro_s`: seconds the objective card shows (SceneIntro) before Explore (GDD rule 3, 4 s).
+- `find_hint_after_s`: Day Flow FIND_HINT_AFTER_S, seconds from scene start with no zone entry until the direction arrow shows (GDD 40, range 15-90).
+- `auto_lead_after_s`: Day Flow AUTO_LEAD_AFTER_S, seconds from scene start until the NPC walks toward the dog (GDD 90, range 45-180); must be greater than find_hint_after_s.
+- `interact_radius`: INTERACT_RADIUS, metres; dog inside it of an NPC emits zone:entered once (GDD Tuning Knobs, 1.0-2.5).
+- `reaction_duration_s`: Owner Reaction REACTION_DURATION_S, seconds before `scene:reactionDone` is emitted (GDD 4, range 3-8).
+- `banned_words`: plain string array (not a tuning object); lowercase substrings that no owner line in data/owner-reactions.json or story.json may contain (GDD rule 8, TR-owner-003).
+- Scenes in data/story.json -> `scenes[]`: `kind` ("choice"|"fetch"), `chip`, `headline`, `intro`, `choices[]` (exactly 4: `label`, `react`, `points` 0-3, `endings.<bossId>.{title,text}`); the fetch scene has `fetchSeconds` (60) instead of choices.
+- `pass_under_height`: metres; an obstacle whose underside is at or above this height is walked under (Dog Controller GDD 0.5, range 0.3-0.8); read by movementTuningFromConfig.
+- `scene_tri_budget`: SCENE_TRI_BUDGET, max triangles per scene after merging (GDD 25000, range 10000-60000; ADR-0008). Used by src/game/world/scene-budget.ts.
+- `scene_draw_budget`: SCENE_DRAW_BUDGET, max draw calls per scene (GDD 100, range 30-150).
+- `texture_mem_budget_mb`: TEXTURE_MEM_BUDGET_MB, texture+mesh memory of the whole game in MB (GDD 128, hard cap 512).
+- `scene_load_target_s`: SCENE_LOAD_TARGET_S, seconds until a scene is ready on Quest (GDD 3, range 1-6); verdict is NOT_MEASURED until measured on device.
+- `asset_load_timeout_s`: seconds one .glb may take before it is replaced by the placeholder box (GDD Edge Cases: 8 s).
+- `scene_release_min_fraction`: leaving a scene must release at least this fraction of the scene-owned resources (GDD AC: 0.8).
+- `placeholder_color`: plain hex string (not a tuning object); colour of the box that replaces a missing/broken .glb (GDD rule 6: #EADBC3).
+- Scene layout object shape (data/scenes/<id>.json `objects[]`): `{ "asset": "<id>", "size": [w,h,d], "position": [x,y,z]?, "rotation_y": n?, "scale": n? }`; `asset` is resolved to a URL by the injected catalog, never a path in code.
+- `ui_card_distance_m`: CARD_DISTANCE_M, metres from eye to the situation card (GDD ui-screens-hud, 1.5-2.5, default 2.0).
+- `ui_card_width_m`: world width of the card quad in metres; canvas width maps onto it (own choice, 1.6 m = about 44 degrees at 2 m).
+- `ui_body_text_deg`: BODY_TEXT_DEG, angular CAP height of body text (1.5 deg = 5.2 cm at 2 m).
+- `ui_title_text_deg`: TITLE_TEXT_DEG, angular cap height of the headline (2.5 deg = 8.7 cm at 2 m).
+- `ui_button_deg`: BUTTON_DEG, minimum angular width of a choice button (8 deg = 28 cm at 2 m); NOT_MEASURED on Quest.
+- `ui_button_gap_deg`: gap between buttons in degrees (>= 2 deg, interaction-patterns Choice Button = 7 cm at 2 m).
+- `ui_text_scale`: TEXT_SCALE multiplier of all card text (1 / 1.25 / 1.5 = 100/125/150%).
+- `ui_pop_overshoot`: POP_OVERSHOOT, fraction the card overshoots when it appears (0.08 = 8%).
+- `ui_pop_duration_s`: seconds of the appear pop (art bible 7a: 120-180 ms).
+- `ui_selected_scale`: scale of a hovered or selected button (GDD rule 4: 1.05).
+- `ui_press_depth_px`: pixels a pressed button sinks (art bible 7a: 4 px).
+- `ui_canvas_width_px`: card canvas width in pixels (control manifest: <= 1024).
+- `data/endings.json` (ending-collection story 002, schema): `{ "fallback": {title,text}, "secret": {title,text}, "bosses": { "<bossId>": [ {title,text} x4 ] } }`; array index = tier (0 best); 3 bosses x 4 tiers + secret = 13 endings; `fallback` ("Một ngày trôi qua") is used with a warning when a cell is missing. Not a tuning value.
+- `camera_fov_deg`: vertical field of view of the dog's eye on desktop, degrees (story day-flow-scenes/004; 70 as in the debug views).
+- `camera_pitch_limit_deg`: how far the head may look up or down, degrees.
+- `situation_look_pitch_deg`: when a situation opens the dog's view turns to the NPC and tilts up by at most this much, degrees.
+- `situation_head_above_centre_deg`: when a situation opens, the tilt is lowered (never raised above `situation_look_pitch_deg`) so the top of the NPC's head sits at least this many degrees above the view centre and clears the card (figma moodboard "Cửa hàng - lựa chọn": head above the card, counter below). Formula: `pitch = min(situation_look_pitch_deg, atan2(npcTopY - eyeY, distance) - situation_head_above_centre_deg)` (src/game/situation/look.ts). Value 21: the head and shoulders show above the card; the kitchen tilt drops a little below 22 too; the pet shop's half-body shopkeeper gets a lower tilt.
+- `debug_skip_fetch_seconds`: debug only (`?skipFetch=1`, never in a player's address): the ball-fetch round lasts this many seconds, so `?autoplay=1&skipFetch=1&timescale=N` reaches the ending inside page-shot's page-time budget (evidence shots of every ending). Not a balance value.
+- `npc_behind_counter_radius_bonus_m`: extra interact radius, metres, for an NPC whose scene sets `npc.behindCounter: true` (pet shop). Without it the dog walks until its nose is 0.4 m from the display case: the glass fills the whole view (software WebGL drew it at twice the kitchen's cost, so page-shot's page-time budget ran out and the shot came back black) and the counter top hides the shopkeeper. 0.7 m stops the dog about 1.1 m from the glass.
+- `ui_card_offset_y_m`: vertical offset of the situation card from the view centre, metres (negative = lower, so the NPC stays visible above it).
+- `fetch_thresholds`: plain array (not a tuning object); balls needed for 0..3 points (Ball Fetch GDD rule 10: fetchPoints = largest i with balls >= thresholds[i]).
+- `fetch_pick_radius_m`: Ball Fetch `pickup`, metres; the dog picks a ball up by walking within it (simplified round: no throw, no deliver step).
+- `fetch_ball_scale`: visual scale of the ball model so it reads from 0.45 m eye height.
+- `glass_opacity`: opacity (0..1) of every model material whose name contains "glass" (pet-shop display case panes, `prop-quay-do-choi-a`); the scene builder makes them transparent without depth write so the toys inside stay visible. Lower = clearer glass.
+- `fetch_ball_min_dog_distance_m`: a new ball appears at least this far from the dog, inside the yard `fetchArea`.
+- `npc_lead_speed_mps`: speed at which the NPC walks toward the dog after `auto_lead_after_s` (Day Flow rule 6).
+- `boss_preview_spin_rad_s`: turntable speed of the dog preview on the Boss select screen, radians per second.
+- `data/scenes/<id>.json` extras used by the playable loop: `shell` (glb id), `walkable`, `colliders`, `spawns`, `props` (see kitchen.json `_format`); a scene without `shell` may set `reuse` (id of the scene whose shell/layout it borrows), `tint` (colour multiplied on materials), `light` (colour) and `light_intensity`, `background` (hex) and `npc` ({ id, asset }). `fetchArea` marks where balls may appear.
+- `data/owner-reactions.json` -> `pose_clips`: maps each owner pose to an animation clip name of char-chu-nha.glb; scenes are keyed by the story scene id (kitchen, pettown, yard, livingroom).
+- Keys of the data/ui-strings.json used by the playable loop screens: see the `title_*`, `boss_*`, `hud_*`, `ending_*` entries.
+- `paw_spread_m`, `paw_offset_y_m`, `paw_offset_z_m`: where the two first-person front paws sit in camera space, metres (x = half the gap between the paws, y negative = below the eye, z negative = in front). Figma moodboard: both paws poke in from the bottom edge.
+- `paw_tilt_deg`: the paws point forward and down by this much, degrees.
+- `paw_scale`: uniform size of the paw mesh (1 = a forearm of about 0.2 m).
+- `paw_bob_amplitude_m`: height of the walk bob of each paw, metres (the two paws move in opposite phase; 0 = no bob). Off with reduced motion.
+- `paw_bob_steps_per_m`: bob cycles per metre walked, so the bob follows the real walking speed of each Boss (frame-rate independent: driven by distance moved).
+- Boss `pawColor` (data/story.json -> `bosses`): hex colour of the first-person paws (moodboard: Chanh Vàng yellow, Thầy Đồ charcoal, Bánh Bao cream). Missing -> the Boss `color`.
+- Scene card fields (data/story.json -> `scenes[]`, choice scenes): `cardTitle` (upper-cased on the card, `{boss}` = Boss name), `cardQuestion` (the line under the title, `{boss}` allowed), `cardAlert` (true = red "!" box before the title), `choices[].icon` (icon id drawn left of the row: paw, tail, bowl, bark, sleep, bone, ball, chicken, slipper, run, eye, dog; unknown -> paw). Without `cardTitle`/`cardQuestion` the card shows `headline`/`intro`.
+- `data/ui-theme.json` -> `card`, `icons` and the `card_*`, `row_*`, `alert_*`, `icon_*` layout keys: colours (hex) and pixel sizes on the 1024 px card canvas for the moodboard look.

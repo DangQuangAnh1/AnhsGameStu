@@ -1,0 +1,376 @@
+{
+  "id": "kitchen",
+  "_format": "metres, world == env-bep.glb coords (+Y up, -Z forward); colliders: x,z = centre, w = extent along x, d = along z, bottomY = underside height (>= 0.5 walks under); props use models from tools/assets/prep_props.py",
+  "shell": "env-bep",
+  "objects": [],
+  "walkable": {
+    "minX": -3.85,
+    "maxX": 3.85,
+    "minZ": -10.85,
+    "maxZ": -0.2
+  },
+  "colliders": [
+    {
+      "id": "counter_run",
+      "x": -1.76,
+      "z": -10.65,
+      "w": 4.48,
+      "d": 0.62,
+      "bottomY": 0
+    },
+    {
+      "id": "gas_tank",
+      "x": 0.85,
+      "z": -10.6,
+      "w": 0.4,
+      "d": 0.4,
+      "bottomY": 0
+    },
+    {
+      "id": "fridge",
+      "x": 3.5,
+      "z": -10.55,
+      "w": 0.72,
+      "d": 0.72,
+      "bottomY": 0
+    },
+    {
+      "id": "table_1",
+      "x": -2.6,
+      "z": -7.8,
+      "w": 1.36,
+      "d": 0.86,
+      "bottomY": 0.6
+    },
+    {
+      "id": "stool_1a",
+      "x": -3.55,
+      "z": -7.1,
+      "w": 0.4,
+      "d": 0.4,
+      "bottomY": 0
+    },
+    {
+      "id": "stool_1b",
+      "x": -1.75,
+      "z": -7.2,
+      "w": 0.4,
+      "d": 0.4,
+      "bottomY": 0
+    },
+    {
+      "id": "stool_1c",
+      "x": -2.6,
+      "z": -8.9,
+      "w": 0.4,
+      "d": 0.4,
+      "bottomY": 0
+    },
+    {
+      "id": "table_2",
+      "x": 2.5,
+      "z": -7,
+      "w": 0.86,
+      "d": 1.36,
+      "bottomY": 0.6
+    },
+    {
+      "id": "stool_2a",
+      "x": 1.5,
+      "z": -7,
+      "w": 0.4,
+      "d": 0.4,
+      "bottomY": 0
+    },
+    {
+      "id": "stool_2b",
+      "x": 3.45,
+      "z": -6.2,
+      "w": 0.4,
+      "d": 0.4,
+      "bottomY": 0
+    }
+  ],
+  "spawns": {
+    "dog": {
+      "x": 0,
+      "z": -5.5,
+      "yawDeg": 0
+    },
+    "owner": {
+      "x": 0,
+      "z": -8.3,
+      "yawDeg": 180
+    }
+  },
+  "props": [
+    {
+      "asset": "prop-tu-bep-2ngan",
+      "position": [
+        -3.72,
+        0,
+        -10.62
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-tu-bep-3ngan",
+      "position": [
+        -3.16,
+        0,
+        -10.62
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-bon-rua",
+      "position": [
+        -2.6,
+        0,
+        -10.62
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-tu-bep-3ngan",
+      "position": [
+        -2.04,
+        0,
+        -10.62
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-tu-bep-2ngan",
+      "position": [
+        -1.48,
+        0,
+        -10.62
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-tu-bep-3ngan",
+      "position": [
+        -0.92,
+        0,
+        -10.62
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-tu-bep-2ngan",
+      "position": [
+        -0.36,
+        0,
+        -10.62
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-tu-bep-3ngan",
+      "position": [
+        0.2,
+        0,
+        -10.62
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-bep-ga-doi",
+      "position": [
+        -0.92,
+        0.9,
+        -10.62
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-binh-gas",
+      "position": [
+        0.85,
+        0,
+        -10.6
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-tu-lanh",
+      "position": [
+        3.5,
+        0,
+        -10.55
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ke-treo-bep",
+      "position": [
+        -2.6,
+        1.75,
+        -10.82
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-cay-canh",
+      "position": [
+        1,
+        1.1,
+        -10.85
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ban-go",
+      "position": [
+        -2.6,
+        0,
+        -7.8
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ghe-nhua-do",
+      "position": [
+        -3.55,
+        0,
+        -7.1
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ghe-nhua-xanh",
+      "position": [
+        -1.75,
+        0,
+        -7.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ghe-nhua-do",
+      "position": [
+        -2.6,
+        0,
+        -8.9
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-phich-do",
+      "position": [
+        -2.2,
+        0.78,
+        -7.8
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-chong-bat",
+      "position": [
+        -3,
+        0.78,
+        -7.9
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-am-tra",
+      "position": [
+        -2.6,
+        0.78,
+        -7.6
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ban-go",
+      "position": [
+        2.5,
+        0,
+        -7
+      ],
+      "yawDeg": 90
+    },
+    {
+      "asset": "prop-ghe-nhua-xanh",
+      "position": [
+        1.5,
+        0,
+        -7
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-ghe-nhua-do",
+      "position": [
+        3.45,
+        0,
+        -6.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-lich",
+      "position": [
+        -3.95,
+        1.4,
+        -8.6
+      ],
+      "yawDeg": 90
+    },
+    {
+      "asset": "prop-bat-inox",
+      "position": [
+        0,
+        0,
+        -6.3
+      ],
+      "yawDeg": 0
+    },
+    {
+      "asset": "prop-dep-to-ong",
+      "position": [
+        -0.9,
+        0,
+        -5.6
+      ],
+      "yawDeg": 70
+    },
+    {
+      "asset": "prop-dep-to-ong",
+      "position": [
+        -0.65,
+        0,
+        -5.8
+      ],
+      "yawDeg": 160
+    },
+    {
+      "asset": "prop-phich-do",
+      "position": [
+        -0.3,
+        0.9,
+        -10.6
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "npc": {
+    "id": "owner",
+    "asset": "npc-chu-nha"
+  },
+  "tint": "#FFFFFF",
+  "light": "#FFF4E0",
+  "light_intensity": 1.2,
+  "background": "#BFE3F5",
+  "ceiling": {
+    "minX": -4.2,
+    "maxX": 4.2,
+    "minZ": -11.2,
+    "maxZ": 0.2,
+    "y": 2.97,
+    "color": "#F3EAD6"
+  }
+}

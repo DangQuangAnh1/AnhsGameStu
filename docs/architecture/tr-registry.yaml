@@ -1,69 +1,358 @@
 # Technical Requirement ID Registry
-#
-# PURPOSE: Persistent, stable IDs for every GDD technical requirement.
-# Prevents TR-ID renumbering across /architecture-review runs, which would
-# break story references.
-#
-# RULES:
-#   - IDs are PERMANENT. Never renumber, never delete (use status: deprecated).
-#   - Add new entries only at the END of each system's list.
-#   - When a GDD requirement is reworded (same intent): update `requirement`
-#     text and add a `revised` date. The ID stays the same.
-#   - When a requirement is removed from the GDD: set status: deprecated.
-#   - When a requirement is split or replaced: set
-#     status: "superseded-by: TR-[system]-NNN" with the new TR-ID(s), quoted:
-#     unquoted, the second colon makes the file invalid YAML.
-#
-# WRITTEN BY: /architecture-review (appends new entries, never overwrites)
-# READ BY:    /create-stories (embed IDs in stories)
-#             /dev-story (current requirement text before implementing)
-#             /story-done (look up current requirement text at review time)
-#             /story-readiness (validate TR-ID exists and is active)
-#             /create-epics (trace requirements to ADR coverage)
-#             /test-helpers (map requirements to tested systems)
-#             /adopt (brownfield audit: is the registry there)
-#             /create-architecture (reuses registered IDs in its baseline)
-#
-# ID FORMAT: TR-[system]-[NNN]
-#   [system] = a short lowercase slug for the system. It is an alias: the
-#   system's key (system_overrides and the like) is its GDD filename stem
-#   NNN = three-digit zero-padded sequence per system, starting at 001
-#
-# STATUS VALUES: active | deprecated | "superseded-by: TR-[system]-NNN"
-#
-# LAYOUT: the one shape .claude/scripts/registry.sh reads. requirements: holds
-#   a block list, or [] while it is empty. Each entry starts "- id: TR-..." with
-#   the dash at column 0, as in the examples (or 2, the same for every entry);
-#   its fields sit two columns past the dash. Quote a value that holds ": ". A
-#   line in any other shape is reported as unsupported layout, with its number.
+# Written by /architecture-review (ids are permanent; see file history).
 
 version: 1
-last_updated: ""
+last_updated: "2026-12-11"
 
-requirements: []
+requirements:
+- id: TR-input-001
+  system: input
+  gdd: design/gdd/dog-controller-xr-input.md
+  requirement: "Camera cao 0,45 m so với sàn trên Quest và máy tính"
+  created: 2026-12-11
+  revised: ""
+  status: active
 
-# --- EXAMPLE ENTRIES (remove when first real entries are added) ---
-#
-# - id: TR-combat-001
-#   system: combat
-#   gdd: design/gdd/combat-system.md
-#   requirement: "Player takes damage from enemies based on attack power minus defence"
-#   created: 2026-03-10
-#   revised: ""
-#   status: active
-#
-# - id: TR-combat-002
-#   system: combat
-#   gdd: design/gdd/combat-system.md
-#   requirement: "Combo window timing is 0.4 seconds between hits"
-#   created: 2026-03-10
-#   revised: "2026-04-01"
-#   status: active
-#
-# - id: TR-combat-003
-#   system: combat
-#   gdd: design/gdd/combat-system.md
-#   requirement: "Old damage formula using raw stats"
-#   created: 2026-03-10
-#   revised: ""
-#   status: "superseded-by: TR-combat-001"
+- id: TR-input-002
+  system: input
+  gdd: design/gdd/dog-controller-xr-input.md
+  requirement: "Di chuyển analog theo tốc độ Boss, vùng chết, trượt dọc tường (bodyRadius)"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-input-003
+  system: input
+  gdd: design/gdd/dog-controller-xr-input.md
+  requirement: "Phát enteredInteractZone đúng một lần khi vào bán kính 1,6 m"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-input-004
+  system: input
+  gdd: design/gdd/dog-controller-xr-input.md
+  requirement: "Chạy được không có WebXR (WASD + chuột), cùng đường nhập liệu InputSource"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-input-005
+  system: input
+  gdd: design/gdd/dog-controller-xr-input.md
+  requirement: "Vignette 0,35 khi chạy tối đa; snap turn 30°; controller < 0,5 ms/khung"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-world-001
+  system: world
+  gdd: design/gdd/world-asset-loading.md
+  requirement: "Cảnh ≤ 25 000 tam giác và ≤ 100 draw call; đo bằng bộ đếm trong game"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-world-002
+  system: world
+  gdd: design/gdd/world-asset-loading.md
+  requirement: "Tài sản nạp theo id từ data/scenes; thiếu tệp thì thay hộp #EADBC3, trạng thái Degraded"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-world-003
+  system: world
+  gdd: design/gdd/world-asset-loading.md
+  requirement: "Cảnh sẵn sàng ≤ 3 s; giải phóng tài sản khi rời cảnh; texture+mesh ≤ 128 MB (trần 512 MB)"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-world-004
+  system: world
+  gdd: design/gdd/world-asset-loading.md
+  requirement: "JSON cảnh sai thì hiện thẻ lỗi có Thử lại, không treo"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-save-001
+  system: save
+  gdd: design/gdd/save-settings-comfort.md
+  requirement: "Lưu bộ sưu tập và cài đặt ở khóa pawspective.v1.* trong localStorage; JSON sai thì dùng mặc định"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-save-002
+  system: save
+  gdd: design/gdd/save-settings-comfort.md
+  requirement: "localStorage bị chặn thì chạy trong phiên và báo 'chưa lưu được'"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-save-003
+  system: save
+  gdd: design/gdd/save-settings-comfort.md
+  requirement: "Cài đặt thoải mái: cỡ chữ 100/125/150%, tay thuận, giảm chuyển động, tắt tiếng bắt buộc phụ đề"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-save-004
+  system: save
+  gdd: design/gdd/save-settings-comfort.md
+  requirement: "Xóa dữ liệu chỉ đụng khóa pawspective.v1.*"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-boss-001
+  system: boss
+  gdd: design/gdd/boss-traits.md
+  requirement: "Ba bản ghi Boss trong dữ liệu: speedMultiplier 1,3/1,0/0,7, chênh ≥ 0,3, bodyRadius"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-boss-002
+  system: boss
+  gdd: design/gdd/boss-traits.md
+  requirement: "Thiếu trường thì dùng mặc định 1,0 và cảnh báo, không dừng game"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-boss-003
+  system: boss
+  gdd: design/gdd/boss-traits.md
+  requirement: "Đặc tính riêng: đuổi đuôi 4 s (Chanh Vàng), vùng tương tác +0,6 m (Thầy Đồ), bonusSeconds (Bánh Bao)"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-day-001
+  system: day
+  gdd: design/gdd/day-flow-scenes.md
+  requirement: "Thứ tự bốn buổi cố định Bếp → Pet Town → Sân → Phòng khách rồi Kết cục"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-day-002
+  system: day
+  gdd: design/gdd/day-flow-scenes.md
+  requirement: "Mở Situation ≤ 0,5 s khi vào vùng; khóa di chuyển trong Situation"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-day-003
+  system: day
+  gdd: design/gdd/day-flow-scenes.md
+  requirement: "Mũi tên chỉ hướng sau 40 s, NPC tự bước tới sau 90 s; chuyển cảnh sau 1,5 s ± 0,1"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-day-004
+  system: day
+  gdd: design/gdd/day-flow-scenes.md
+  requirement: "Gửi Ending mảng bốn kết quả theo thứ tự cảnh; một ngày ≤ 8 phút"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-situation-001
+  system: situation
+  gdd: design/gdd/situation-choice.md
+  requirement: "Mỗi cảnh chọn có đúng 4 lựa chọn điểm 0–3 từ data/story.json"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-situation-002
+  system: situation
+  gdd: design/gdd/situation-choice.md
+  requirement: "SceneResult phát đúng một lần; phím 1–4 và tia trỏ cùng chọn được"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-situation-003
+  system: situation
+  gdd: design/gdd/situation-choice.md
+  requirement: "Kết cục buổi khác nhau theo Boss với cùng lựa chọn (kiểm trên dữ liệu)"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-owner-001
+  system: owner
+  gdd: design/gdd/owner-reaction.md
+  requirement: "Phản ứng viết sẵn hiện ≤ 0,3 s kể cả khi AI tắt"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-owner-002
+  system: owner
+  gdd: design/gdd/owner-reaction.md
+  requirement: "affinity = round(100*Σpoints/(3k)) và bốn mức chữ 80/55/30/0"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-owner-003
+  system: owner
+  gdd: design/gdd/owner-reaction.md
+  requirement: "Không có thoại bạo lực/xúc phạm: kiểm dữ liệu bằng danh sách từ cấm"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ending-001
+  system: ending
+  gdd: design/gdd/ending-collection.md
+  requirement: "Bậc từ tổng điểm theo ngưỡng [10,7,4,0]; kết cục bí mật [3,3,—,3]"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ending-002
+  system: ending
+  gdd: design/gdd/ending-collection.md
+  requirement: "13 kết cục (3 Boss × 4 bậc + bí mật), mỗi ô có title và text"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ending-003
+  system: ending
+  gdd: design/gdd/ending-collection.md
+  requirement: "Bộ sưu tập mở một lần, nhãn MỚI!, ô khóa che tiêu đề"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-fetch-001
+  system: fetch
+  gdd: design/gdd/ball-fetch-minigame.md
+  requirement: "Ván 60 s (+bonusSeconds), ngưỡng điểm [0,3,6,10], chuỗi 14 s kẹp 5"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-fetch-002
+  system: fetch
+  gdd: design/gdd/ball-fetch-minigame.md
+  requirement: "Điểm đáp bóng có seed, lặp lại được"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-fetch-003
+  system: fetch
+  gdd: design/gdd/ball-fetch-minigame.md
+  requirement: "Cảnh Sân giữ 72 fps khi bóng bay"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ai-001
+  system: ai
+  gdd: design/gdd/ai-owner-service.md
+  requirement: "Ngân sách 3,0 s; quá hạn thì bỏ; 3 lỗi liên tiếp thì chuyển Off"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ai-002
+  system: ai
+  gdd: design/gdd/ai-owner-service.md
+  requirement: "Kiểm schema và bộ lọc nội dung phản hồi; từ chối mic vẫn chơi được"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ai-003
+  system: ai
+  gdd: design/gdd/ai-owner-service.md
+  requirement: "Không có khóa API trong gói build:single"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-shop-001
+  system: shop
+  gdd: design/gdd/pet-town-shop.md
+  requirement: "Tối đa 2 sản phẩm demo, nhãn 'Hàng demo', không thanh toán, không đổi điểm"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-shop-002
+  system: shop
+  gdd: design/gdd/pet-town-shop.md
+  requirement: "Shopify lỗi thì dùng dữ liệu mẫu ≤ 2 s; shopEnabled=false thì không có kệ"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ui-001
+  system: ui
+  gdd: design/gdd/ui-screens-hud.md
+  requirement: "Thẻ world-anchored ở 2 m: chữ thân ≥ 1,5° (5,2 cm), tiêu đề ≥ 2,5°, nút ≥ 8°"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ui-002
+  system: ui
+  gdd: design/gdd/ui-screens-hud.md
+  requirement: "Cùng thẻ trên máy tính; trỏ bằng chuột hoặc phím 1–4"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ui-003
+  system: ui
+  gdd: design/gdd/ui-screens-hud.md
+  requirement: "Vẽ canvas chỉ khi nội dung đổi; khung ≤ 13,9 ms; phông dự phòng khi Baloo 2 chưa tải"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-ui-004
+  system: ui
+  gdd: design/gdd/ui-screens-hud.md
+  requirement: "Trạng thái nút không chỉ khác màu (tick, phóng 1,05); giảm chuyển động tắt nảy"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-audio-001
+  system: audio
+  gdd: design/gdd/audio.md
+  requirement: "Web Audio bắt đầu sau thao tác Bắt đầu; không lỗi âm thanh khi chưa có thao tác"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-audio-002
+  system: audio
+  gdd: design/gdd/audio.md
+  requirement: "Ducking bus nền ≥ 7 dB trong ≤ 0,2 s khi chủ nói; đỉnh ≤ −3 dBFS"
+  created: 2026-12-11
+  revised: ""
+  status: active
+
+- id: TR-audio-003
+  system: audio
+  gdd: design/gdd/audio.md
+  requirement: "Tệp âm thiếu thì cảnh báo không lỗi; mỗi sự kiện có cue nhìn thấy"
+  created: 2026-12-11
+  revised: ""
+  status: active

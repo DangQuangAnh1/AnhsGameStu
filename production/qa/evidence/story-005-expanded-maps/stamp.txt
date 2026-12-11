@@ -1,0 +1,12 @@
+Reviewed-Content-Hash: src/game/world/scene-layout.ts 9481148cd32050cd7c1ed358861e3d53e7e47a37
+Reviewed-Content-Hash: src/engine/game/scene-builder.ts 0a7e97059dc61e5203779245202c3a0def6d39b1
+Reviewed-Content-Hash: src/engine/game/game-app.ts 2202979136c5ed43af7f898db8e4d7fb29e34d9a
+Reviewed-Content-Hash: data/scenes/kitchen.json 1e68f67d6db7eec13e3c725db113ccc8b73232a1
+Reviewed-Content-Hash: data/scenes/pettown.json 7a74e1ad4c1ad4d3de1db6ff97e16388a05b513b
+Reviewed-Content-Hash: data/scenes/yard.json 3aba17e961b3b1d248f096a818b24d359fddfcbe
+Reviewed-Content-Hash: data/scenes/livingroom.json c650e2696ba6bf05763f763939cc296e1735f849
+Reviewed-Content-Hash: tests/unit/integration/playable-loop.test.ts 081e8af934a5fb2677b7de1354dd6777a20da7f4
+Reviewed-Content-Hash: tests/unit/world/scene-walk.test.ts 0db73272944e821111bd7f133d2b22d043456c0b
+Reviewed-Content-Hash: tests/integration/scene-budget.spec.ts 02775c43d2474cc282ba60fb30f1a6e118285191
+Reviewed-Content-Hash: assets/provenance.yaml 501141ff7add5137e73917d8ae95c38cbc682231
+Reviewed-Content-Hash: design/assets/asset-manifest.md 2af004c5bc4983984935c491a247fd410e45b900

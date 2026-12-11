@@ -11,6 +11,8 @@ model: opus
 
 # Review All GDDs
 
+> **Ngôn ngữ (CLAUDE.md, Language rule):** viết nội dung tài liệu bằng **tiếng Việt**; giữ nguyên tiêu đề mục của template, mã, tên tệp, hex, token verdict. Khi giao cho agent soạn văn bản, ghi rõ trong brief: viết tiếng Việt.
+
 This skill reads every system GDD simultaneously and performs two complementary
 reviews that cannot be done per-GDD in isolation:
 

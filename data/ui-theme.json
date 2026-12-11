@@ -1,0 +1,62 @@
+{
+  "colors": {
+    "ink": "#2E2118",
+    "card": "#FFF8EC",
+    "border": "#8B5A3C",
+    "accent": "#B9563F",
+    "sun": "#FFD166",
+    "sun_border": "#E0703A",
+    "sun_shadow": "#C4561F",
+    "pressed": "#7E3626",
+    "beige": "#EADBC3"
+  },
+  "card": {
+    "fill": "#F4E6C6",
+    "border": "#4A2E1C",
+    "inner_line": "#C9A26E",
+    "title_ink": "#2B1A10",
+    "question_ink": "#4A3324",
+    "row_fill": "#FFF7E4",
+    "row_border": "#5C3A24",
+    "row_shadow": "#B48A5C",
+    "letter_ink": "#2B1A10",
+    "key_ink": "#9A7A58",
+    "alert_fill": "#D7362A",
+    "alert_border": "#7A1810",
+    "alert_text": "#FFFFFF"
+  },
+  "icons": {
+    "outline": "#2B1A10",
+    "fur": "#D69A55",
+    "fur_light": "#F2D3A2",
+    "red": "#E0473A",
+    "blue": "#3D7FD6",
+    "yellow": "#F2C12E",
+    "green": "#5DB85C",
+    "steel": "#C9CED6",
+    "white": "#FFFFFF",
+    "box_fill": "#FBEFD6"
+  },
+  "fonts": {
+    "title": "800 {px}px \"Baloo 2\", sans-serif",
+    "button": "600 {px}px \"Baloo 2\", sans-serif",
+    "body": "500 {px}px \"Be Vietnam Pro\", sans-serif"
+  },
+  "layout": {
+    "cap_height_ratio": 0.7,
+    "line_height_ratio": 1.3,
+    "padding_cap_ratio": 0.9,
+    "border_px": 6,
+    "corner_px": 28,
+    "shadow_px": 6,
+    "card_border_px": 10,
+    "card_corner_px": 14,
+    "inner_line_px": 3,
+    "row_border_px": 4,
+    "row_corner_px": 8,
+    "row_shadow_px": 5,
+    "alert_corner_px": 6,
+    "icon_line_px": 3,
+    "title_letter_spacing_px": 2
+  }
+}
