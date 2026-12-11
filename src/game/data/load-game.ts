@@ -6,9 +6,10 @@ import { loadAll, LoadError, type DataReader, type LoadedData, type LoadOptions 
 import { parseEndingRules, type EndingRules } from '../ending/tier';
 import { parseEndings, type EndingsData } from '../ending/endings';
 import type { OwnerReactionData } from '../owner/reaction';
+import type { MotionData } from '../owner/motion';
 
 /** Owner reaction data plus the pose -> animation clip table. */
-export type OwnerData = OwnerReactionData & { pose_clips?: Record<string, string> };
+export type OwnerData = OwnerReactionData & { pose_clips?: Record<string, string> } & Partial<MotionData>;
 
 /** Everything the playable loop needs. */
 export interface GameData extends LoadedData {

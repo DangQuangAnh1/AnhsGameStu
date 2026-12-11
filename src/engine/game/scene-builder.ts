@@ -10,6 +10,7 @@ import type { SceneSpec } from '../../game/world/scene-layout';
 import { createBlobMesh, type BlobSpec } from './blob-shadow';
 import { countObjectBudget } from '../world/scene-budget';
 import { releaseObject } from '../world/scene-budget';
+import { sampleMotion, resolveMotion, motionDuration, isBlocked, type MotionData, type MotionDef, type MotionContext } from '../../game/owner/motion';
 import { instantiate, type ModelCache } from './models';
 
 const DEG = Math.PI / 180;
@@ -36,6 +37,8 @@ export interface BuildTuning {
   };
   /** Real shadow map (desktop only, data/config.json shadow_map_desktop); false on Quest. */
   shadowMap: { enabled: boolean; size: number };
+  /** Owner motion data (data/owner-reactions.json) and the reduced-motion flag; absent = no motion. */
+  motion?: { data: Partial<MotionData>; reduced: boolean };
   /** How many fetch ball markers to build (data/config.json fetch_visible_balls). */
   ballMarkers: number;
 }
@@ -52,6 +55,13 @@ export interface Npc {
   faceTowards(x: number, z: number): void;
   /** Plays the clip of a pose name (falls back to idle). */
   setPose(pose: string): void;
+  /**
+   * Starts the scripted motion of a pose (story-004): walk, turn, hop, lean, arms. Returns false when the
+   * scene has no motion for it (the caller then just faces the dog).
+   */
+  react(pose: string, dog: { x: number; z: number }): boolean;
+  /** False once a motion sent the NPC out of sight (the fleeing thief). */
+  readonly visible: boolean;
 }
 
 /** A built scene; add `root` to the three.js scene and call `update` every frame. */
@@ -235,7 +245,30 @@ export function buildScene(spec: SceneSpec, cache: ModelCache, tuning: BuildTuni
     action = next;
   };
   play('idle');
+  // Scripted motion (story-004): sampled by time, applied in update().
+  npcObj.rotation.order = 'YXZ';
+  const md = tuning.motion?.data;
+  const motionOn = !!(md && md.motions && md.motion_defaults);
+  const blockers = spec.npc.behindCounter ? [] : spec.colliders;
+  let run: { def: MotionDef; t: number; dur: number; ctx: MotionContext; amp: number } | null = null;
+  let rest = { tilt: 0, arm: 0, visible: true };
+  let swayT = 0;
+  const armMeshes: Object3D[] = [];
+  npcObj.traverse((o) => { if (o !== npcObj && /arm|hand|tay/i.test(o.name)) armMeshes.push(o); });
   const npc: Npc = {
+    visible: true,
+    react(pose, dog) {
+      if (!motionOn) return false;
+      const def = resolveMotion(md as MotionData, spec.id, pose);
+      if (!def) return false;
+      const dflt = md!.motion_defaults!;
+      const ctx: MotionContext = {
+        home: { x: npc.x, z: npc.z, yaw: npcObj.rotation.y }, dog,
+        anchors: md!.motion_anchors?.[spec.id] ?? {}, turnS: dflt.turn_s,
+      };
+      run = { def, t: 0, dur: motionDuration(def), ctx, amp: tuning.motion!.reduced ? dflt.reduced_amplitude_scale : 1 };
+      return true;
+    },
     id: spec.npc.id,
     object: npcObj,
     x: spec.owner.x,
@@ -280,9 +313,28 @@ export function buildScene(spec: SceneSpec, cache: ModelCache, tuning: BuildTuni
     update(dtS) {
       t += dtS;
       for (const m of mixers) m.update(dtS);
-      npcObj.position.set(npc.x, spec.npc.y, npc.z);
+      let bob = 0;
+      if (run) {
+        run.t += dtS;
+        const sm = sampleMotion(run.def, run.t, run.ctx, run.amp);
+        // Never walk into furniture: a blocked step keeps the last free spot (unless it started blocked).
+        const r = tuning.blob.npcRadiusM;
+        if (!isBlocked(sm.x, sm.z, r, blockers) || isBlocked(npc.x, npc.z, r, blockers)) { npc.x = sm.x; npc.z = sm.z; }
+        npcObj.rotation.y = sm.yaw;
+        bob = sm.bob;
+        rest = { tilt: sm.tilt, arm: sm.armRaise, visible: sm.visible };
+        if (run.t >= run.dur) run = null;
+      }
+      (npc as { visible: boolean }).visible = rest.visible;
+      swayT += dtS;
+      const sway = tuning.motion?.data.motion_defaults;
+      npcObj.rotation.x = -rest.tilt;
+      npcObj.rotation.z = sway ? rest.arm * sway.arm_sway_rad * Math.sin(swayT * sway.arm_sway_hz * 2 * Math.PI) : 0;
+      for (const a of armMeshes) a.rotation.x = -rest.arm * Math.PI * 0.75;
+      npcObj.visible = rest.visible;
+      npcObj.position.set(npc.x, spec.npc.y + bob, npc.z);
       for (const m of balls) if (m.visible) m.rotation.y = t * 2;
-      npcBlob?.position.set(npc.x, npcBlob.position.y, npc.z);
+      if (npcBlob) { npcBlob.position.set(npc.x, npcBlob.position.y, npc.z); npcBlob.visible = rest.visible; }
     },
     dispose() {
       releaseObject(root);

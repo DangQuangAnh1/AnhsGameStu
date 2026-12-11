@@ -19,6 +19,83 @@
     "charmed": "smile",
     "cheer": "smile"
   },
+  "motion_defaults": { "turn_s": 0.3, "reduced_amplitude_scale": 0.35, "arm_sway_rad": 0.12, "arm_sway_hz": 1.4 },
+  "motion_anchors": {
+    "kitchen": { "fridge": { "x": 2.6, "z": -9.5 }, "counter": { "x": -1.0, "z": -9.4 } },
+    "livingroom": { "door": { "x": 1.0, "z": -8.7 } }
+  },
+  "motions": {
+    "melt": { "steps": [
+      { "dur": 0.3, "face": "fridge" },
+      { "dur": 1.1, "to": "fridge", "face": "travel", "ease": "in_out", "bob": { "amp_m": 0.02, "hz": 3 } },
+      { "dur": 0.5, "face": "fridge", "tilt_deg": 12, "arm": 0.6 },
+      { "dur": 1.2, "to": "dog", "stop_short_m": 1.6, "face": "travel", "ease": "in_out", "tilt_deg": 0, "arm": 0.4, "bob": { "amp_m": 0.02, "hz": 3 } },
+      { "dur": 0.9, "face": "dog", "tilt_deg": 30, "arm": 0.8 }
+    ] },
+    "worry": { "steps": [
+      { "dur": 0.3, "face": "counter" },
+      { "dur": 1.1, "to": "counter", "face": "travel", "ease": "in_out", "bob": { "amp_m": 0.02, "hz": 3 } },
+      { "dur": 0.4, "face": "counter", "tilt_deg": 10, "arm": 0.5 },
+      { "dur": 1.2, "to": "dog", "stop_short_m": 1.6, "face": "travel", "ease": "in_out", "tilt_deg": 0, "bob": { "amp_m": 0.02, "hz": 3 } },
+      { "dur": 1.0, "face": "dog", "tilt_deg": 24, "arm": 0.7 }
+    ] },
+    "photo": { "steps": [
+      { "dur": 0.3, "face": "dog", "tilt_deg": -4 },
+      { "dur": 0.5, "arm": 1, "ease": "out" },
+      { "dur": 0.4, "bob": { "amp_m": 0.04, "hz": 1.25 } },
+      { "dur": 1.8, "arm": 1 },
+      { "dur": 0.5, "arm": 0.2, "tilt_deg": 0 }
+    ] },
+    "shush": { "steps": [
+      { "dur": 0.4, "face": "dog", "tilt_deg": 8, "arm": 0.8, "ease": "out" },
+      { "dur": 0.4, "arm": 0.5 },
+      { "dur": 0.4, "arm": 0.9 },
+      { "dur": 0.4, "arm": 0.5 },
+      { "dur": 0.4, "arm": 0.9 },
+      { "dur": 0.8, "arm": 0.6, "tilt_deg": 5 }
+    ] },
+    "amused": { "steps": [
+      { "dur": 0.3, "face": "dog" },
+      { "dur": 1.6, "bob": { "amp_m": 0.06, "hz": 2.5 }, "tilt_deg": 6 },
+      { "dur": 0.4, "tilt_deg": -4 },
+      { "dur": 0.9, "bob": { "amp_m": 0.04, "hz": 2.5 }, "tilt_deg": 0 }
+    ] },
+    "charmed": { "steps": [
+      { "dur": 0.3, "face": "dog" },
+      { "dur": 0.8, "tilt_deg": 10, "arm": 0.3, "ease": "in_out" },
+      { "dur": 1.2, "bob": { "amp_m": 0.035, "hz": 1.5 }, "arm": 0.4 },
+      { "dur": 0.8, "tilt_deg": 4, "arm": 0 }
+    ] },
+    "warn": { "steps": [
+      { "dur": 0.3, "face": "dog", "tilt_deg": 12, "arm": 1, "ease": "out" },
+      { "dur": 0.3, "arm": 0.3 },
+      { "dur": 0.3, "arm": 1 },
+      { "dur": 0.3, "arm": 0.3 },
+      { "dur": 0.3, "arm": 1 },
+      { "dur": 0.3, "arm": 0.3 },
+      { "dur": 0.3, "arm": 1 },
+      { "dur": 0.6, "arm": 0.8 }
+    ] },
+    "shock": { "steps": [
+      { "dur": 0.2, "face": "dog", "tilt_deg": -18, "arm": 0.7, "bob": { "amp_m": 0.08, "hz": 2.5 }, "ease": "out" },
+      { "dur": 0.5, "to": [0, -0.5], "ease": "out" },
+      { "dur": 1.5, "tilt_deg": -10 },
+      { "dur": 0.8, "to": "home", "tilt_deg": 0, "arm": 0.2, "ease": "in_out" }
+    ] },
+    "cheer": { "steps": [
+      { "dur": 0.3, "face": "dog", "arm": 1, "ease": "out" },
+      { "dur": 2.0, "arm": 1, "bob": { "amp_m": 0.09, "hz": 2 }, "tilt_deg": -6 },
+      { "dur": 0.6, "arm": 0.7, "tilt_deg": 0 }
+    ] },
+    "flee": { "steps": [
+      { "dur": 0.25, "face": "dog", "tilt_deg": -18, "arm": 0.8, "bob": { "amp_m": 0.08, "hz": 2 }, "ease": "out" },
+      { "dur": 1.3, "to": "door", "face": "travel", "ease": "in_out", "tilt_deg": 14, "arm": 0.5, "bob": { "amp_m": 0.05, "hz": 5 } },
+      { "dur": 0.1, "hide": true }
+    ] }
+  },
+  "scene_motions": {
+    "livingroom": { "*": "flee" }
+  },
   "scenes": {
     "kitchen": {
       "choices": [

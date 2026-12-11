@@ -122,6 +122,7 @@ export async function createGame(canvas: HTMLCanvasElement, options: GameOptions
     ballScale: num(data, 'fetch_ball_scale'),
     poseClips: data.owner.pose_clips ?? {},
     defaultPose: data.owner.default_pose,
+    motion: { data: data.owner, reduced },
     glassOpacity: num(data, 'glass_opacity'),
     blob: {
       opacity: num(data, 'blob_shadow_opacity'), color: data.config.blob_shadow_color as string,
@@ -355,7 +356,7 @@ export async function createGame(canvas: HTMLCanvasElement, options: GameOptions
     bus.on('owner:reactionShown', (p) => {
       screens.hud.setReaction(s.lastReaction);
       built?.npc.setPose(p.pose);
-      built?.npc.faceTowards(dog.x, dog.z);
+      if (!built?.npc.react(p.pose, dog)) built?.npc.faceTowards(dog.x, dog.z);
       // Only a card that is open gets a hide time: the yard's fetch reaction has no card, and a stale
       // time left from it closed the living-room card the moment it opened (the day then stalled).
       if (card) cardHideAt = s.now + 0.8;
